@@ -3,7 +3,7 @@
   "name": "Lotto 6/49 大樂透 (Taiwan)",
   "source": "taiwanlottery.com yearly result archives and monthly results (unofficial copy)",
   "sourceUrl": "https://www.taiwanlottery.com/lotto/result/lotto649",
-  "updatedAt": "2026-11-27T09:48:22.900Z",
+  "updatedAt": "2026-11-27T20:57:09.628Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"date":"2007-01-02","numbers":[13,21,23,27,31,49],"bonus":19,"extra":{"period":96000001}},
@@ -2195,6 +2195,7 @@
     {"date":"2026-11-13","numbers":[7,8,13,15,25,46],"bonus":43,"extra":{"period":115000105}},
     {"date":"2026-11-17","numbers":[3,14,15,23,43,48],"bonus":18,"extra":{"period":115000106}},
     {"date":"2026-11-20","numbers":[1,2,4,12,16,38],"bonus":44,"extra":{"period":115000107}},
-    {"date":"2026-11-24","numbers":[10,11,23,24,33,42],"bonus":40,"extra":{"period":115000108}}
+    {"date":"2026-11-24","numbers":[10,11,23,24,33,42],"bonus":40,"extra":{"period":115000108}},
+    {"date":"2026-11-27","numbers":[11,20,27,32,37,47],"bonus":30,"extra":{"period":115000109}}
   ]
 }
