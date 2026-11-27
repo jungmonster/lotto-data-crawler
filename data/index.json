@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T18:55:09.974Z",
+  "updatedAt": "2026-11-27T18:55:10.026Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -27,6 +27,19 @@
       "latestRound": 3091,
       "updatedAt": "2026-11-27T11:39:17.498Z",
       "files": {"draws":"br-megasena/draws.json","latest":"br-megasena/latest.json","stats":"br-megasena/stats.json"}
+    },
+    {
+      "id": "br-quina",
+      "name": "Quina (Brazil)",
+      "operator": "Caixa Econômica Federal",
+      "source": "loterias.caixa.gov.br results API (unofficial copy)",
+      "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
+      "drawCount": 7172,
+      "firstDate": "1994-03-13",
+      "latestDate": "2026-11-19",
+      "latestRound": 7172,
+      "updatedAt": "2026-11-27T18:55:10.026Z",
+      "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
       "id": "de-eurojackpot",
