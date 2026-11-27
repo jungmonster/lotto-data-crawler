@@ -29,6 +29,9 @@ concurrency:
 
 jobs:
   update:
+    # publish.sh pushes HEAD to main: never run from another branch.
+    # publish.sh 는 HEAD 를 main 으로 푸시하므로 다른 브랜치에서는 돌리지 않는다.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
