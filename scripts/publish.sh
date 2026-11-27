@@ -23,6 +23,9 @@ for attempt in 1 2 3; do
   git commit --quiet -m "$msg" || { echo "git commit failed"; exit 1; }
   if git push --quiet origin "HEAD:$branch"; then
     echo "Pushed / 푸시 완료"
+    # Refresh jsDelivr for the files in the pushed commit (best effort, never fails the run).
+    # 푸시한 커밋의 바뀐 파일만 jsDelivr 캐시를 비운다(실패해도 작업은 성공).
+    scripts/purge-jsdelivr.sh $(git diff --name-only HEAD~1 HEAD -- data) || true
     exit "$status"
   fi
   echo "Push rejected (attempt $attempt), retrying / 푸시 거절, 재시도"

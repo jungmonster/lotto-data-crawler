@@ -97,6 +97,8 @@ const stats = await (await fetch(`${base}/us-powerball/stats.json`)).json();
 
 jsDelivr caches `@main` for up to about 12 hours. Check `updatedAt` / `latestDate`; for fresher data
 pin a commit (`@<sha>`) or purge `https://purge.jsdelivr.net/gh/jungmonster/lotto-data-crawler@main/data/<file>`.
+After each successful push, `scripts/publish.sh` purges the changed files and `index.json` (`scripts/purge-jsdelivr.sh`, best effort),
+so `@main` usually serves new draws within minutes. / 푸시가 성공하면 바뀐 파일과 index.json 의 jsDelivr 캐시를 비운다(실패는 무시).
 
 ## How it updates
 
