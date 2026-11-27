@@ -90,7 +90,9 @@ export function validateDraws(
     if (i > 0) {
       const prev = draws[i - 1];
       if (d.date <= prev.date) errors.push(`${label}: date not after ${prev.date} / 날짜 순서 오류`);
-      else if (dayDiff(prev.date, d.date) > era.maxGapDays)
+      // across an era change the previous era's (often weekly) gap still applies
+      // 구간이 바뀌는 지점은 이전 구간(대개 주 1회)의 간격도 허용한다
+      else if (dayDiff(prev.date, d.date) > Math.max(era.maxGapDays, eraFor(game, prev.date)?.maxGapDays ?? 0))
         errors.push(`${label}: gap of ${dayDiff(prev.date, d.date)} days after ${prev.date} / 누락 의심`);
       if (game.hasRound && d.round !== prev.round + 1)
         errors.push(`${label}: round not consecutive after ${prev.round} / 회차 불연속`);

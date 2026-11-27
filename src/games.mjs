@@ -1,4 +1,5 @@
 // Game definitions and rule eras. / 게임 정의와 규칙 구간.
+// drawDays is informational (README, schedules). / drawDays 는 안내용(README·일정)이다.
 // An era applies from `from` (inclusive) until the next era starts.
 // 각 구간은 `from`(포함)부터 다음 구간 시작 전까지 적용된다.
 
@@ -9,6 +10,7 @@ export const GAMES = {
     operator: 'Donghaeng Lottery (동행복권)',
     source: 'dhlottery.co.kr',
     sourceUrl: 'https://www.dhlottery.co.kr/lt645/result',
+    drawDays: 'Sat ~20:35 KST',
     hasRound: true,
     mainCount: 6,
     bonusCount: 1, // single number / 숫자 하나
@@ -21,6 +23,7 @@ export const GAMES = {
     operator: 'Multi-State Lottery Association',
     source: 'data.ny.gov (New York State Gaming Commission), dataset d6yy-54nr',
     sourceUrl: 'https://data.ny.gov/d/d6yy-54nr',
+    drawDays: 'Mon, Wed, Sat 22:59 ET',
     hasRound: false,
     mainCount: 5,
     bonusCount: 1,
@@ -36,6 +39,7 @@ export const GAMES = {
     operator: 'Mega Millions consortium',
     source: 'data.ny.gov (New York State Gaming Commission), dataset 5xaw-6ayf',
     sourceUrl: 'https://data.ny.gov/d/5xaw-6ayf',
+    drawDays: 'Tue, Fri 23:00 ET',
     hasRound: false,
     mainCount: 5,
     bonusCount: 1,
@@ -53,6 +57,7 @@ export const GAMES = {
     operator: 'EuroMillions (FDJ and partner lotteries)',
     source: 'fdj.fr draw history archives (unofficial copy)',
     sourceUrl: 'https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique',
+    drawDays: 'Tue, Fri ~21:00 CET',
     hasRound: false,
     mainCount: 5,
     bonusCount: 2, // two "Lucky Stars" as an array / 별 2개(배열)
@@ -115,7 +120,7 @@ export const GAMES = {
     sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx',
     caixa: 'megasena',
     hasRound: true,
-    drawDays: 'Tue, Thu, Sat 21:00 BRT',
+    drawDays: 'Tue, Thu 21:00 and Sun BRT (no Saturday draw since 2026-07)',
     backfill: { delayMs: 1500 },
     mainCount: 6,
     bonusCount: 0,
@@ -129,7 +134,7 @@ export const GAMES = {
     sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx',
     caixa: 'lotofacil',
     hasRound: true,
-    drawDays: 'Mon–Sat 21:00 BRT',
+    drawDays: 'Mon–Fri 21:00 and Sun BRT (no Saturday draw since 2026-07)',
     backfill: { delayMs: 1500 },
     mainCount: 15,
     bonusCount: 0,
@@ -143,7 +148,7 @@ export const GAMES = {
     sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Quina.aspx',
     caixa: 'quina',
     hasRound: true,
-    drawDays: 'Mon–Sat 21:00 BRT',
+    drawDays: 'Mon–Fri 21:00 and Sun BRT (no Saturday draw since 2026-07)',
     backfill: { delayMs: 1500 },
     mainCount: 5,
     bonusCount: 0,

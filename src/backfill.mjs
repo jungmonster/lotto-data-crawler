@@ -40,7 +40,9 @@ export function sourceFor(game, { sleep = realSleep, today = new Date() } = {}) 
           keys.push(...(await fetchHistoryYear(game.id, y)));
           if (y % 10 === 0) log(`  ${game.id}: listed up to ${y} (${keys.length} dates)`);
         }
-        return { keys: [...new Set(keys)].sort(), known: {} };
+        // only days that are over (a listed day may still be drawing) / 끝난 날만 (당일은 추첨 중일 수 있다)
+        const todayYmd = today.toISOString().slice(0, 10);
+        return { keys: [...new Set(keys)].filter((d) => d < todayYmd).sort(), known: {} };
       },
       async fetchKey(date) {
         const draw = await fetchDrawOn(game.id, date);

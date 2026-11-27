@@ -42,6 +42,10 @@ test('de-eurojackpot: Euro numbers 1-8, 1-10 (2014-10-10), 1-12 (2022-03-25)', (
   assert.match(v('de-eurojackpot', [{ date: '2014-10-03', numbers: [1, 2, 3, 4, 50], bonus: [1, 9] }]), /9 out of range 1-8/);
   assert.equal(v('de-eurojackpot', [{ date: '2022-03-25', numbers: [1, 2, 3, 4, 50], bonus: [11, 12] }]), '');
   assert.equal(eraFor(e, '2012-03-16'), null);
+  // weekly -> twice weekly: the first gap of the new era may be weekly / 주 1회 → 주 2회 전환 지점
+  const b = (date) => ({ date, numbers: [1, 2, 3, 4, 50], bonus: [1, 2] });
+  assert.equal(v('de-eurojackpot', [b('2022-03-18'), b('2022-03-25'), b('2022-03-29')]), '');
+  assert.match(v('de-eurojackpot', [b('2022-03-25'), b('2022-04-01')]), /gap of 7 days/);
 });
 
 test('no-bonus games (6aus49, Brazil): bonus must be absent, stats.bonus empty', () => {
