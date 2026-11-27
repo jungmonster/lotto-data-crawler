@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T06:47:48.910Z",
+  "updatedAt": "2026-11-27T09:48:44.510Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -15,6 +15,18 @@
       "files": {"draws":"eu-euromillions/draws.json","latest":"eu-euromillions/latest.json","stats":"eu-euromillions/stats.json"}
     },
     {
+      "id": "fr-loto",
+      "name": "Loto (France)",
+      "operator": "Française des Jeux (FDJ)",
+      "source": "fdj.fr Loto draw history archives (unofficial copy)",
+      "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/loto/historique",
+      "drawCount": 5811,
+      "firstDate": "1976-05-19",
+      "latestDate": "2026-11-25",
+      "updatedAt": "2026-11-27T09:47:32.369Z",
+      "files": {"draws":"fr-loto/draws.json","latest":"fr-loto/latest.json","stats":"fr-loto/stats.json"}
+    },
+    {
       "id": "kr-lotto645",
       "name": "Lotto 6/45 (Korea)",
       "operator": "Donghaeng Lottery (동행복권)",
@@ -26,6 +38,30 @@
       "latestRound": 1251,
       "updatedAt": "2026-11-27T06:47:48.910Z",
       "files": {"draws":"kr-lotto645/draws.json","latest":"kr-lotto645/latest.json","stats":"kr-lotto645/stats.json"}
+    },
+    {
+      "id": "tw-lotto649",
+      "name": "Lotto 6/49 大樂透 (Taiwan)",
+      "operator": "Taiwan Lottery Co. (台灣彩券)",
+      "source": "taiwanlottery.com yearly result archives and monthly results (unofficial copy)",
+      "sourceUrl": "https://www.taiwanlottery.com/lotto/result/lotto649",
+      "drawCount": 2190,
+      "firstDate": "2007-01-02",
+      "latestDate": "2026-11-24",
+      "updatedAt": "2026-11-27T09:48:22.900Z",
+      "files": {"draws":"tw-lotto649/draws.json","latest":"tw-lotto649/latest.json","stats":"tw-lotto649/stats.json"}
+    },
+    {
+      "id": "tw-superlotto638",
+      "name": "Super Lotto 威力彩 (Taiwan)",
+      "operator": "Taiwan Lottery Co. (台灣彩券)",
+      "source": "taiwanlottery.com yearly result archives and monthly results (unofficial copy)",
+      "sourceUrl": "https://www.taiwanlottery.com/lotto/result/super_lotto638",
+      "drawCount": 1967,
+      "firstDate": "2008-01-24",
+      "latestDate": "2026-11-26",
+      "updatedAt": "2026-11-27T09:48:44.510Z",
+      "files": {"draws":"tw-superlotto638/draws.json","latest":"tw-superlotto638/latest.json","stats":"tw-superlotto638/stats.json"}
     },
     {
       "id": "us-megamillions",
