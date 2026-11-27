@@ -1,7 +1,19 @@
 {
-  "updatedAt": "2026-11-27T09:48:44.510Z",
+  "updatedAt": "2026-11-27T10:08:33.454Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
+    {
+      "id": "de-eurojackpot",
+      "name": "Eurojackpot",
+      "operator": "Eurojackpot (WestLotto and partner lotteries)",
+      "source": "lotto.de draw statistics (unofficial copy)",
+      "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
+      "drawCount": 1010,
+      "firstDate": "2012-03-23",
+      "latestDate": "2026-11-24",
+      "updatedAt": "2026-11-27T10:08:33.454Z",
+      "files": {"draws":"de-eurojackpot/draws.json","latest":"de-eurojackpot/latest.json","stats":"de-eurojackpot/stats.json"}
+    },
     {
       "id": "eu-euromillions",
       "name": "EuroMillions",
