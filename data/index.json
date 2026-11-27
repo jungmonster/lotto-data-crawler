@@ -1,7 +1,20 @@
 {
-  "updatedAt": "2026-11-27T11:39:17.498Z",
+  "updatedAt": "2026-11-27T18:55:09.974Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
+    {
+      "id": "br-lotofacil",
+      "name": "Lotofácil (Brazil)",
+      "operator": "Caixa Econômica Federal",
+      "source": "loterias.caixa.gov.br results API (unofficial copy)",
+      "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
+      "drawCount": 3839,
+      "firstDate": "2003-09-29",
+      "latestDate": "2026-11-26",
+      "latestRound": 3839,
+      "updatedAt": "2026-11-27T18:55:09.974Z",
+      "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
+    },
     {
       "id": "br-megasena",
       "name": "Mega-Sena (Brazil)",

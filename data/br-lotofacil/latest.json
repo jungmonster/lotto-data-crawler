@@ -1,0 +1,13 @@
+{
+  "game": "br-lotofacil",
+  "name": "Lotofácil (Brazil)",
+  "source": "loterias.caixa.gov.br results API (unofficial copy)",
+  "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
+  "updatedAt": "2026-11-27T18:55:09.974Z",
+  "draw": {
+    "round": 3839,
+    "date": "2026-11-26",
+    "numbers": [1,3,4,5,7,8,9,10,12,14,15,18,19,21,24],
+    "extra": {"firstPrizeWinners":0,"firstPrizeAmountBRL":0}
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "game": "br-lotofacil",
+  "note": "For entertainment only. Draws are independent and unpredictable. / 재미용 통계이며 추첨은 독립적이고 예측할 수 없다.",
+  "rules": {
+    "since": "2003-09-29",
+    "main": {"count":15,"min":1,"max":25},
+    "bonus": null
+  },
+  "windows": ["all","last52","last100"],
+  "drawCount": 3839,
+  "firstDate": "2003-09-29",
+  "lastDate": "2026-11-26",
+  "firstRound": 1,
+  "lastRound": 3839,
+  "main": [
+    {"n":1,"all":2326,"last52":30,"last100":60,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":2,"all":2292,"last52":22,"last100":49,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":3,"all":2317,"last52":33,"last100":65,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":4,"all":2320,"last52":30,"last100":62,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":5,"all":2315,"last52":32,"last100":66,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":6,"all":2258,"last52":32,"last100":59,"lastSeenDate":"2026-11-19","lastSeenRound":3834,"drawsSince":5},
+    {"n":7,"all":2267,"last52":33,"last100":58,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":8,"all":2225,"last52":32,"last100":61,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":9,"all":2289,"last52":28,"last100":60,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":10,"all":2380,"last52":30,"last100":52,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":11,"all":2362,"last52":32,"last100":63,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":12,"all":2309,"last52":32,"last100":63,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":13,"all":2340,"last52":35,"last100":63,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":14,"all":2318,"last52":28,"last100":55,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":15,"all":2302,"last52":38,"last100":69,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":16,"all":2199,"last52":33,"last100":62,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":17,"all":2255,"last52":30,"last100":59,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":18,"all":2280,"last52":28,"last100":52,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":19,"all":2290,"last52":36,"last100":62,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":20,"all":2393,"last52":33,"last100":56,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":21,"all":2281,"last52":28,"last100":61,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":22,"all":2290,"last52":26,"last100":53,"lastSeenDate":"2026-11-24","lastSeenRound":3837,"drawsSince":2},
+    {"n":23,"all":2257,"last52":34,"last100":63,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1},
+    {"n":24,"all":2336,"last52":35,"last100":67,"lastSeenDate":"2026-11-26","lastSeenRound":3839,"drawsSince":0},
+    {"n":25,"all":2384,"last52":30,"last100":60,"lastSeenDate":"2026-11-25","lastSeenRound":3838,"drawsSince":1}
+  ],
+  "bonus": [],
+  "oddEven": {
+    "all": {"4":12,"5":104,"6":436,"7":974,"8":1199,"9":794,"10":278,"11":39,"12":3},
+    "last52": {"5":2,"6":5,"7":11,"8":12,"9":14,"10":8},
+    "last100": {"5":2,"6":7,"7":22,"8":30,"9":27,"10":12}
+  },
+  "ranges": {
+    "buckets": ["1-10","11-20","21-25"],
+    "all": [22989,23048,11548],
+    "last52": [302,325,153],
+    "last100": [592,604,304]
+  },
+  "updatedAt": "2026-11-27T18:55:09.974Z"
+}
