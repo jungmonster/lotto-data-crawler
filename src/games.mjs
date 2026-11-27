@@ -93,6 +93,11 @@ export const GAMES = {
     backfill: { delayMs: 1000 }, // 초기 적재는 scripts/backfill.mjs / initial load via backfill
     mainCount: 6,
     bonusCount: 0, // Superzahl / Zusatzzahl go to extra / 슈퍼넘버·추가번호는 extra
+    // lotto.de lists the Wednesday "7 aus 38" game (1982-04-28 .. 1986-05-28, 7 numbers of 1-38) under
+    // 6aus49; Wednesday 6aus49 starts 1986-06-04. Those draws are dropped (only when they really have 7 numbers).
+    // lotto.de 는 수요일 "7 aus 38"(1982-04-28~1986-05-28, 1–38 중 7개)을 6aus49 로 내보낸다.
+    // 수요일 6aus49 는 1986-06-04 부터이므로 그 기간의 7개짜리 추첨은 뺀다.
+    excludeDraws: [{ from: '1982-04-28', to: '1986-05-28', mainCount: 7, reason: 'Wednesday 7 aus 38' }],
     eras: [{ from: '1955-10-09', mainMax: 49, maxGapDays: 14 }],
   },
   'de-eurojackpot': {

@@ -9,7 +9,7 @@ import { fetchLottoDeRecent, fetchLottoDeSince } from './sources/lottode.mjs';
 import { fetchNyGov } from './sources/nygov.mjs';
 import { fetchTaiwan, fetchTaiwanRecent } from './sources/taiwan.mjs';
 import { loadDraws, writeGame, writeIndex } from './store.mjs';
-import { mergeDraws, validateDraws } from './validate.mjs';
+import { applyCorrections, mergeDraws, validateDraws } from './validate.mjs';
 
 const lastOf = (existing) => existing[existing.length - 1];
 
@@ -46,6 +46,8 @@ export function applyIncoming(game, incoming, { dataDir = 'data', dryRun = false
   const previous = loadDraws(dataDir, id);
   const existing = previous?.draws ?? [];
   const { draws, errors: mergeErrors, warnings } = mergeDraws(game, existing, incoming);
+  const dropped = incoming.length - applyCorrections(game, incoming).length;
+  if (dropped) log(`  ${id}: ${dropped} draw(s) of another game excluded / 다른 게임 추첨 ${dropped}건 제외`);
   const errors = [...mergeErrors, ...validateDraws(game, draws, { previousCount: existing.length })];
   for (const w of warnings) log(`  ${id} warning: ${w}`);
   if (errors.length) {

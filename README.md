@@ -64,7 +64,7 @@ Every draw has `date` (`YYYY-MM-DD`, the draw date in the operator's local time)
 | `us-megamillions` | no | Mega Ball | `multiplier` (Megaplier, when present) |
 | `eu-euromillions` | no | **array** of the 2 Lucky Stars, ascending | none |
 | `fr-loto` | no | to 2008-10-04: complementary number (same 1–49 pool); from 2008-10-06: numéro chance 1–10 | `drawId` (FDJ `annee_numero_de_tirage`), `secondDraw: {numbers, bonus}` (old era, 1990-09 to 2008-10, the 2nd draw of the day). The 2019+ "second tirage" and Grand/Super Loto are not included |
-| `de-lotto6aus49` | no | **none** (no `bonus` key) | `superNumber` (Superzahl 0–9, from 1991), `zusatzzahl` (until 2013), `secondDraw: {numbers, zusatzzahl}` (Wednesday draw B, until 2013) |
+| `de-lotto6aus49` | no | **none** (no `bonus` key) | `superNumber` (Superzahl 0–9, from 1991), `zusatzzahl` (until 2013), `secondDraw: {numbers, zusatzzahl}` (Wednesday draw B, until 2013) The Wednesday "7 aus 38" game (1982-04-28 to 1986-05-28, 214 draws), which lotto.de lists under 6aus49, is excluded; Wednesday 6aus49 starts 1986-06-04 |
 | `de-eurojackpot` | no | **array** of the 2 Euro numbers, ascending | none |
 | `br-megasena`, `br-lotofacil`, `br-quina` | yes, Caixa contest number 1, 2, 3, ... | **none** | `firstPrizeWinners`, `firstPrizeAmountBRL` (per winner). Quina's special second draw is not included |
 | `tw-lotto649` | no | special number (特別號, same 1–49 pool) | `period` (期別, e.g. 115000108) |
@@ -273,7 +273,7 @@ with, endorsed by or sponsored by any lottery operator.
 - **파일**: `data/index.json`(게임 목록·최신 회차·갱신 시각), `data/<game>/draws.json`(전체 이력), `latest.json`(최근 1회), `stats.json`(번호별 출현 횟수 전체/최근 52회/최근 100회, 마지막 출현일·회차, 경과 회차, 홀짝 분포, 10단위 구간 분포)
 - **번호 형식**: `numbers` 는 오름차순 본번호, `bonus` 는 보너스(로또)·파워볼·메가볼 숫자, 유로밀리언은 별 2개 배열, 유로잭팟은 유로 번호 2개 배열,
   프랑스는 2008-10-04 까지 보조번호(같은 공)·이후 행운번호 1–10, 대만 大樂透는 특별번호(같은 공)·威力彩는 2구역 1–8.
-  **독일 6aus49·브라질 3종은 `bonus` 키가 없다**(슈퍼넘버·추가번호·1등 정보는 `extra`). 브라질은 `round`(회차)가 있다
+  **독일 6aus49·브라질 3종은 `bonus` 키가 없다**(슈퍼넘버·추가번호·1등 정보는 `extra`). 브라질은 `round`(회차)가 있다. 독일 6aus49 에서 lotto.de 가 섞어 주는 수요일 "7 aus 38"(1982-04-28~1986-05-28, 214회)은 뺐다. 브라질은 같은 날 여러 회차가 있을 수 있다
 - **규칙 변경**: 검증은 추첨일 당시 규칙으로, 통계는 **현재 규칙 구간만** 씁니다(파워볼 2015-10-07~, 메가밀리언 2025-04-08~, 유로밀리언 2016-09-27~, 프랑스 2008-10-06~, 유로잭팟 2022-03-25~). 위 "Rule changes" 표 참고
 - **갱신**: 미국·유럽·프랑스는 GitHub Actions 가 매일 10:30·16:30 UTC(19:30·01:30 KST)에 실행. 한국(해외 IP 차단 가능성)과 독일·브라질·대만(미국 러너 동작 미확인)은
   **한국 IP 머신**에서 `scripts/run-local.sh` 를 launchd 로 **매일 10:00**(전날 밤 독일·브라질·대만 추첨) + 토 21:30·일 09:00(한국) 실행. 새 회차가 없으면 커밋도 없다.

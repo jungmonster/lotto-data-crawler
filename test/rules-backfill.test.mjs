@@ -169,3 +169,22 @@ test('br-quina: source typo of round 380 (1997-03-12 -> 1998-03-12) is corrected
   // only when the source still says the wrong date / 출처가 고쳐지면 그대로 둔다
   assert.equal(mergeDraws(G('br-quina'), [], [q(380, '1998-03-12')]).draws[0].extra, undefined);
 });
+
+test('de-lotto6aus49: Wednesday "7 aus 38" (1982-04-28..1986-05-28) is excluded, 6aus49 kept', async () => {
+  const { mergeDraws } = await import('../src/validate.mjs');
+  const g = G('de-lotto6aus49');
+  const d = (date, numbers) => ({ date, numbers });
+  const incoming = [
+    d('1982-04-24', [1, 2, 3, 4, 5, 49]), // Saturday 6aus49
+    d('1982-04-28', [1, 12, 17, 18, 20, 21, 36]), // Wednesday 7 aus 38
+    d('1986-05-28', [1, 2, 3, 4, 5, 6, 38]),
+    d('1986-05-31', [1, 2, 3, 4, 5, 48]),
+    d('1986-06-04', [7, 8, 9, 10, 11, 12]), // first Wednesday 6aus49 / 수요일 6aus49 첫 회
+  ];
+  const { draws, errors } = mergeDraws(g, [], incoming);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(draws.map((x) => x.date), ['1982-04-24', '1986-05-31', '1986-06-04']);
+  // a 7-number draw outside the window is still an error / 기간 밖 7개짜리는 여전히 오류
+  const outside = mergeDraws(g, [], [d('1986-06-11', [1, 2, 3, 4, 5, 6, 7])]).draws;
+  assert.match(v('de-lotto6aus49', outside), /expected 6 numbers/);
+});

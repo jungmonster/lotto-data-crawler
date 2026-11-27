@@ -11,10 +11,14 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * 기존과 다르면 새 값으로 바꾸고 경고를 남긴다(운영사 정정 가능성).
  */
 /**
- * Apply the game's known source corrections (date typos) to incoming draws.
- * 게임에 정의된 출처 오타 수정을 새 데이터에 적용한다.
+ * Apply the game's known source rules to incoming draws: drop draws of another game listed under
+ * this one (excludeDraws), fix date typos (corrections).
+ * 게임에 정의된 출처 규칙 적용: 다른 게임이 섞인 추첨은 빼고(excludeDraws), 날짜 오타는 고친다(corrections).
  */
 export function applyCorrections(game, draws) {
+  const excluded = (d) =>
+    (game.excludeDraws ?? []).some((x) => d.date >= x.from && d.date <= x.to && d.numbers?.length === x.mainCount);
+  if (game.excludeDraws?.length) draws = draws.filter((d) => !excluded(d));
   if (!game.corrections?.length) return draws;
   return draws.map((d) => {
     const fix = game.corrections.find((c) => c.round === d.round && c.from === d.date);
