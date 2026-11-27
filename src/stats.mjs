@@ -71,8 +71,9 @@ export function computeStats(game, allDraws) {
     note: 'For entertainment only. Draws are independent and unpredictable. / 재미용 통계이며 추첨은 독립적이고 예측할 수 없다.',
     rules: {
       since: era.from,
-      main: { count: game.mainCount, min: 1, max: era.mainMax },
-      bonus: { count: game.bonusCount, min: 1, max: era.bonusMax },
+      main: { count: era.mainCount, min: 1, max: era.mainMax },
+      // null when the game has no bonus number / 보너스가 없는 게임은 null
+      bonus: era.bonusCount ? { count: era.bonusCount, min: 1, max: era.bonusMax } : null,
     },
     windows: ['all', ...WINDOWS.map((w) => `last${w}`)],
     drawCount: draws.length,
@@ -80,7 +81,7 @@ export function computeStats(game, allDraws) {
     lastDate: last?.date ?? null,
     ...(game.hasRound ? { firstRound: first?.round ?? null, lastRound: last?.round ?? null } : {}),
     main: numberTable(draws, era.mainMax, (d) => d.numbers),
-    bonus: numberTable(draws, era.bonusMax, bonusPick),
+    bonus: era.bonusCount ? numberTable(draws, era.bonusMax, bonusPick) : [],
     oddEven: windowed(draws, oddEven),
     ranges: {
       buckets: buckets.map(([lo, hi]) => `${lo}-${hi}`),

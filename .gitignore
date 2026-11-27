@@ -8,3 +8,6 @@ node_modules/
 *.log
 logs/
 .DS_Store
+
+# Resumable backfill checkpoints / 초기 적재 체크포인트
+.cache/

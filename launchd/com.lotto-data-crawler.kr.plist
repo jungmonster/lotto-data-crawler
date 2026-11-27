@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Korea Lotto 6/45 local updater (macOS launchd). The Mac's time zone must be KST.
-  Runs Saturday 21:30 (draw is ~20:35) and Sunday 09:00 as a retry.
+  Local updater for Korea, Germany, Brazil and Taiwan (macOS launchd). The Mac's time zone must be KST.
+  Runs every day at 10:00 KST (catches the German, Brazilian and Taiwanese draws of the previous
+  evening/night), plus Saturday 21:30 (Korea draw ~20:35) and Sunday 09:00 as a Korea retry.
+  Runs without new draws change nothing and make no commit.
   Replace /path/to/lotto-data-crawler with your clone path before installing (see README).
-  한국 로또 로컬 갱신 (macOS launchd). 맥 시간대가 KST 여야 한다.
-  토 21:30(추첨 약 20:35) 실행, 일 09:00 재시도. 설치 전에 경로를 바꿔라 (README 참고).
+  한국·독일·브라질·대만 로컬 갱신 (macOS launchd). 맥 시간대가 KST 여야 한다.
+  매일 10:00(전날 밤 독일·브라질·대만 추첨), 토 21:30(한국 추첨 약 20:35), 일 09:00(한국 재시도).
+  새 회차가 없으면 바뀌는 것도 커밋도 없다. 설치 전에 경로를 바꿔라 (README 참고).
 -->
 <plist version="1.0">
 <dict>
@@ -29,9 +32,13 @@
     <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
   </dict>
 
-  <!-- Weekday: 0 = Sunday, 6 = Saturday / 0 = 일요일, 6 = 토요일 -->
+  <!-- Weekday: 0 = Sunday, 6 = Saturday; no Weekday = every day / 0 = 일요일, 6 = 토요일, Weekday 없으면 매일 -->
   <key>StartCalendarInterval</key>
   <array>
+    <dict>
+      <key>Hour</key><integer>10</integer>
+      <key>Minute</key><integer>0</integer>
+    </dict>
     <dict>
       <key>Weekday</key><integer>6</integer>
       <key>Hour</key><integer>21</integer>

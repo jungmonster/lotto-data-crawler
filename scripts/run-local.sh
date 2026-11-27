@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Local (Korean IP) job: fetch Korea Lotto -> validate -> pull --rebase -> commit -> push.
+# Local (Korean IP) job: fetch Korea, Germany, Brazil, Taiwan -> validate -> pull --rebase -> commit -> push.
 # Notifies Telegram on failure when TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are set
 # (put them in .env, which is git-ignored); otherwise prints to stdout.
-# 한국 IP 로컬 작업. 실패하면 텔레그램(환경변수가 있을 때) 또는 표준 출력으로 알린다.
+# 한국 IP 로컬 작업 (한국·독일·브라질·대만, scripts/update-local.mjs). 실패하면 텔레그램(환경변수가 있을 때) 또는 표준 출력으로 알린다.
 # 비밀 값은 .env 에만 둔다 (.gitignore 대상).
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -28,7 +28,7 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
 fi
 
 log=$(mktemp)
-scripts/publish.sh "data: update kr-lotto645 / 한국 로또 갱신" node scripts/update-kr.mjs 2>&1 | tee "$log"
+scripts/publish.sh "data: update local draws (kr/de/br/tw) / 로컬 작업 갱신" node scripts/update-local.mjs 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 if [ "$status" -ne 0 ]; then
   notify "FAIL (exit $status): $(grep -E 'FAIL|failed|error' "$log" | head -5)"

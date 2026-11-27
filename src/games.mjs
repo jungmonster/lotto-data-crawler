@@ -62,15 +62,156 @@ export const GAMES = {
       { from: '2016-09-27', mainMax: 50, bonusMax: 12, maxGapDays: 4 },
     ],
   },
+  'fr-loto': {
+    id: 'fr-loto',
+    name: 'Loto (France)',
+    operator: 'Française des Jeux (FDJ)',
+    source: 'fdj.fr Loto draw history archives (unofficial copy)',
+    sourceUrl: 'https://www.fdj.fr/jeux-de-tirage/loto/historique',
+    hasRound: false,
+    drawDays: 'Mon, Wed, Sat ~20:30 CET',
+    // 2008-10-04 까지는 6/49 + 보조번호(같은 공), 2008-10-06 부터 5/49 + 행운번호 1–10.
+    eras: [
+      // weekly at first: 1976-05-19 -> 1976-06-03 is the longest gap (15 days) / 초기에는 주 1회, 최대 간격 15일
+      { from: '1976-05-19', mainCount: 6, mainMax: 49, bonusCount: 1, bonusMax: 49, bonusFromMainPool: true, maxGapDays: 15 },
+      { from: '2008-10-06', mainCount: 5, mainMax: 49, bonusCount: 1, bonusMax: 10, bonusFromMainPool: false, maxGapDays: 4 },
+    ],
+  },
+  'de-lotto6aus49': {
+    id: 'de-lotto6aus49',
+    name: 'LOTTO 6aus49 (Germany)',
+    operator: 'Deutscher Lotto- und Totoblock (DLTB)',
+    source: 'lotto.de draw statistics (unofficial copy)',
+    sourceUrl: 'https://www.lotto.de/lotto-6aus49/lottozahlen',
+    hasRound: false,
+    drawDays: 'Wed ~18:25, Sat ~19:25 CET',
+    backfill: { delayMs: 1000 }, // 초기 적재는 scripts/backfill.mjs / initial load via backfill
+    mainCount: 6,
+    bonusCount: 0, // Superzahl / Zusatzzahl go to extra / 슈퍼넘버·추가번호는 extra
+    eras: [{ from: '1955-10-09', mainMax: 49, maxGapDays: 14 }],
+  },
+  'de-eurojackpot': {
+    id: 'de-eurojackpot',
+    name: 'Eurojackpot',
+    operator: 'Eurojackpot (WestLotto and partner lotteries)',
+    source: 'lotto.de draw statistics (unofficial copy)',
+    sourceUrl: 'https://www.lotto.de/eurojackpot/zahlen',
+    hasRound: false,
+    drawDays: 'Tue, Fri ~20:00 CET',
+    backfill: { delayMs: 1000 },
+    mainCount: 5,
+    bonusCount: 2, // two Euro numbers as an array / 유로 번호 2개(배열)
+    eras: [
+      { from: '2012-03-23', mainMax: 50, bonusMax: 8, maxGapDays: 7 },
+      { from: '2014-10-10', mainMax: 50, bonusMax: 10, maxGapDays: 7 },
+      { from: '2022-03-25', mainMax: 50, bonusMax: 12, maxGapDays: 4 },
+    ],
+  },
+  'br-megasena': {
+    id: 'br-megasena',
+    name: 'Mega-Sena (Brazil)',
+    operator: 'Caixa Econômica Federal',
+    source: 'loterias.caixa.gov.br results API (unofficial copy)',
+    sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx',
+    caixa: 'megasena',
+    hasRound: true,
+    drawDays: 'Tue, Thu, Sat 21:00 BRT',
+    backfill: { delayMs: 1500 },
+    mainCount: 6,
+    bonusCount: 0,
+    eras: [{ from: '1996-03-11', mainMax: 60, maxGapDays: 31 }],
+  },
+  'br-lotofacil': {
+    id: 'br-lotofacil',
+    name: 'Lotofácil (Brazil)',
+    operator: 'Caixa Econômica Federal',
+    source: 'loterias.caixa.gov.br results API (unofficial copy)',
+    sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx',
+    caixa: 'lotofacil',
+    hasRound: true,
+    drawDays: 'Mon–Sat 21:00 BRT',
+    backfill: { delayMs: 1500 },
+    mainCount: 15,
+    bonusCount: 0,
+    eras: [{ from: '2003-09-29', mainMax: 25, maxGapDays: 31 }],
+  },
+  'br-quina': {
+    id: 'br-quina',
+    name: 'Quina (Brazil)',
+    operator: 'Caixa Econômica Federal',
+    source: 'loterias.caixa.gov.br results API (unofficial copy)',
+    sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Quina.aspx',
+    caixa: 'quina',
+    hasRound: true,
+    drawDays: 'Mon–Sat 21:00 BRT',
+    backfill: { delayMs: 1500 },
+    mainCount: 5,
+    bonusCount: 0,
+    eras: [{ from: '1994-03-13', mainMax: 80, maxGapDays: 31 }],
+  },
+  'tw-lotto649': {
+    id: 'tw-lotto649',
+    name: 'Lotto 6/49 大樂透 (Taiwan)',
+    operator: 'Taiwan Lottery Co. (台灣彩券)',
+    source: 'taiwanlottery.com yearly result archives and monthly results (unofficial copy)',
+    sourceUrl: 'https://www.taiwanlottery.com/lotto/result/lotto649',
+    taiwan: { api: 'Lotto649Result', list: 'lotto649Res', csv: '大樂透', firstYear: 2007 },
+    hasRound: false,
+    drawDays: 'Tue, Fri 20:30 TST',
+    mainCount: 6,
+    bonusCount: 1, // special number from the same 1-49 pool / 특별번호는 같은 공
+    bonusFromMainPool: true,
+    eras: [{ from: '2004-01-05', mainMax: 49, bonusMax: 49, maxGapDays: 7 }],
+  },
+  'tw-superlotto638': {
+    id: 'tw-superlotto638',
+    name: 'Super Lotto 威力彩 (Taiwan)',
+    operator: 'Taiwan Lottery Co. (台灣彩券)',
+    source: 'taiwanlottery.com yearly result archives and monthly results (unofficial copy)',
+    sourceUrl: 'https://www.taiwanlottery.com/lotto/result/super_lotto638',
+    taiwan: { api: 'SuperLotto638Result', list: 'superLotto638Res', csv: '威力彩', firstYear: 2008 },
+    hasRound: false,
+    drawDays: 'Mon, Thu 20:30 TST',
+    mainCount: 6,
+    bonusCount: 1, // second zone 1-8 / 2구역 1–8
+    eras: [{ from: '2008-01-24', mainMax: 38, bonusMax: 8, maxGapDays: 7 }],
+  },
 };
 
-export const GLOBAL_GAMES = ['us-powerball', 'us-megamillions', 'eu-euromillions'];
+// GitHub Actions(미국 러너)에서 받는 게임. / Games fetched on GitHub Actions (US runners).
+export const GLOBAL_GAMES = ['us-powerball', 'us-megamillions', 'eu-euromillions', 'fr-loto'];
+
+// 한국 로컬 작업에서 받는 게임 (해외 IP 차단 가능성 또는 미국 러너 동작 미확인).
+// Games fetched by the local job in Korea (foreign IPs may be blocked, or US runners not yet verified).
+export const LOCAL_GAMES = [
+  'kr-lotto645',
+  'de-lotto6aus49',
+  'de-eurojackpot',
+  'br-megasena',
+  'br-lotofacil',
+  'br-quina',
+  'tw-lotto649',
+  'tw-superlotto638',
+];
 
 /** Era that applies on `date` (YYYY-MM-DD). / 해당 날짜에 적용되는 규칙 구간. */
 export function eraFor(game, date) {
   let found = null;
   for (const era of game.eras) if (date >= era.from) found = era;
-  return found;
+  return found && eraRules(game, found);
 }
 
-export const currentEra = (game) => game.eras[game.eras.length - 1];
+/**
+ * Era with the game-level defaults filled in (an era may change the number counts).
+ * 게임 기본값을 채운 규칙 구간 (구간마다 번호 개수가 바뀔 수 있다).
+ */
+export function eraRules(game, era) {
+  return {
+    mainCount: game.mainCount,
+    bonusCount: game.bonusCount,
+    bonusFromMainPool: game.bonusFromMainPool ?? false,
+    ...era,
+  };
+}
+
+export const currentEra = (game) => eraRules(game, game.eras[game.eras.length - 1]);

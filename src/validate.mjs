@@ -48,8 +48,14 @@ const dayDiff = (a, b) => (Date.parse(b) - Date.parse(a)) / 86400000;
  * Validate the full draw list. / 전체 회차 목록 검증.
  * @param {object} opts.previousCount  draws in the file already on disk / 기존 파일 회차 수
  * @param {string} opts.today          YYYY-MM-DD (UTC) / 오늘 날짜
+ * @param {boolean} opts.partial      a recent sample, not the full history (probe): round need not start at 1
+ *                                     최근 일부만 검사할 때(probe) 첫 회차가 1이 아니어도 된다
  */
-export function validateDraws(game, draws, { previousCount = 0, today = new Date().toISOString().slice(0, 10) } = {}) {
+export function validateDraws(
+  game,
+  draws,
+  { previousCount = 0, today = new Date().toISOString().slice(0, 10), partial = false } = {},
+) {
   const errors = [];
   if (!draws.length) errors.push('no draws / 데이터 없음');
   if (draws.length < previousCount) errors.push(`draw count shrank ${previousCount} -> ${draws.length} / 회차 수 감소`);
@@ -67,14 +73,17 @@ export function validateDraws(game, draws, { previousCount = 0, today = new Date
       errors.push(`${label}: before the first known rule era / 규칙 구간 이전`);
       return;
     }
-    checkSet(`${label} numbers`, d.numbers, game.mainCount, era.mainMax, errors);
-    if (game.bonusCount === 1) {
+    // era carries the counts in force on that date / 구간에 그날의 번호 개수가 들어 있다
+    checkSet(`${label} numbers`, d.numbers, era.mainCount, era.mainMax, errors);
+    if (era.bonusCount === 0) {
+      if (d.bonus !== undefined) errors.push(`${label}: unexpected bonus ${JSON.stringify(d.bonus)} / 보너스가 없어야 한다`);
+    } else if (era.bonusCount === 1) {
       if (!Number.isInteger(d.bonus) || d.bonus < 1 || d.bonus > era.bonusMax)
         errors.push(`${label}: bonus ${d.bonus} out of range 1-${era.bonusMax}`);
-      if (game.bonusFromMainPool && d.numbers?.includes(d.bonus))
+      if (era.bonusFromMainPool && d.numbers?.includes(d.bonus))
         errors.push(`${label}: bonus duplicates a main number / 보너스 중복`);
     } else {
-      checkSet(`${label} bonus`, d.bonus, game.bonusCount, era.bonusMax, errors);
+      checkSet(`${label} bonus`, d.bonus, era.bonusCount, era.bonusMax, errors);
     }
     if (game.hasRound && !Number.isInteger(d.round)) errors.push(`${label}: missing round`);
 
@@ -87,6 +96,6 @@ export function validateDraws(game, draws, { previousCount = 0, today = new Date
         errors.push(`${label}: round not consecutive after ${prev.round} / 회차 불연속`);
     }
   });
-  if (game.hasRound && draws.length && draws[0].round !== 1) errors.push(`first round is ${draws[0].round}, expected 1`);
+  if (!partial && game.hasRound && draws.length && draws[0].round !== 1) errors.push(`first round is ${draws[0].round}, expected 1`);
   return errors;
 }

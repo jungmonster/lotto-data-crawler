@@ -1,17 +1,23 @@
-# Update US + EU draw data. Korea Lotto is NOT fetched here (dhlottery may block
-# foreign IPs such as GitHub runners); it is updated from a Korean machine via
-# scripts/run-local.sh.
-# 미국·유럽 데이터 갱신. 한국 로또는 해외 IP 차단 가능성 때문에 여기서 받지 않고
-# 한국 IP 머신에서 scripts/run-local.sh 로 갱신한다.
+# Update US + EU + France draw data. Korea Lotto is NOT fetched here (dhlottery may block
+# foreign IPs such as GitHub runners); Korea, Germany, Brazil and Taiwan are updated from a
+# Korean machine via scripts/run-local.sh (Germany/Brazil/Taiwan until they are verified here).
+# 미국·유럽·프랑스 데이터 갱신. 한국은 해외 IP 차단 가능성 때문에, 독일·브라질·대만은 미국 러너
+# 동작이 확인될 때까지 한국 IP 머신에서 scripts/run-local.sh 로 갱신한다.
 #
 # Schedule (all times UTC; KST = UTC+9) / 일정 (UTC 기준):
 #   Powerball      Mon/Wed/Sat 22:59 ET -> ~03:00-04:00 UTC next day, on data.ny.gov ~10 h later (~14:00 UTC)
 #   Mega Millions  Tue/Fri     23:00 ET -> ~03:00-04:00 UTC next day, on data.ny.gov ~4-5 h later (~09:00 UTC)
 #   EuroMillions   Tue/Fri     ~21:00 CET (20:00 UTC), FDJ archive updated the same night
-#   10:30 UTC (19:30 KST): Mega Millions of the night before + EuroMillions of the evening before
+#   Loto (France)  Mon/Wed/Sat ~20:30 CET (19:30 UTC), FDJ archive updated the same night
+#   10:30 UTC (19:30 KST): Mega Millions of the night before + EuroMillions / Loto of the evening before
 #   16:30 UTC (01:30 KST): Powerball of the night before (+ retry of everything)
-# Both runs are cheap (~4 requests) and only commit when data changed.
-# 두 번 모두 요청 4회 정도이며, 데이터가 바뀐 경우에만 커밋한다.
+# Both runs are cheap (~6 requests) and only commit when data changed.
+# 두 번 모두 요청 6회 정도이며, 데이터가 바뀐 경우에만 커밋한다.
+#
+# Probe (manual): Actions -> update -> Run workflow -> "probe_games" = e.g. de-lotto6aus49,br-megasena,tw-lotto649
+# (or "local" for every locally fetched game). Fetches a few recent draws, validates them and compares
+# them with the committed data. Writes and commits nothing; any branch.
+# 시험 실행(수동): probe_games 에 게임 id 를 쉼표로(또는 local). 최근 몇 회차만 받아 검증·비교하고 커밋하지 않는다.
 name: update
 
 on:
@@ -19,6 +25,11 @@ on:
     - cron: '30 10 * * *'
     - cron: '30 16 * * *'
   workflow_dispatch:
+    inputs:
+      probe_games:
+        description: 'Probe only (no commit): game ids, comma-separated, or "local" / 시험만(커밋 없음): 게임 id 또는 local'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -29,9 +40,9 @@ concurrency:
 
 jobs:
   update:
-    # publish.sh pushes HEAD to main: never run from another branch.
-    # publish.sh 는 HEAD 를 main 으로 푸시하므로 다른 브랜치에서는 돌리지 않는다.
-    if: github.ref == 'refs/heads/main'
+    # publish.sh pushes HEAD to main: never run from another branch. Skipped for a probe run.
+    # publish.sh 는 HEAD 를 main 으로 푸시하므로 다른 브랜치에서는 돌리지 않는다. probe 실행이면 건너뛴다.
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.probe_games == '')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -50,4 +61,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          scripts/publish.sh "data: update us/eu draws" node scripts/update.mjs
+          scripts/publish.sh "data: update us/eu/fr draws" node scripts/update.mjs
+
+  probe:
+    # Fetch + validate only, from a US runner. Read-only token, no commit.
+    # 미국 러너에서 받기·검증만. 읽기 권한만 쓰고 커밋하지 않는다.
+    if: github.event_name == 'workflow_dispatch' && inputs.probe_games != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Probe sources / 출처 시험
+        env:
+          PROBE_GAMES: ${{ inputs.probe_games }}
+        run: node scripts/update.mjs --games "$PROBE_GAMES" --probe
