@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-11-27T06:47:48.910Z",
+  "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
+  "games": [
+    {
+      "id": "eu-euromillions",
+      "name": "EuroMillions",
+      "operator": "EuroMillions (FDJ and partner lotteries)",
+      "source": "fdj.fr draw history archives (unofficial copy)",
+      "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique",
+      "drawCount": 2001,
+      "firstDate": "2004-02-13",
+      "latestDate": "2026-11-24",
+      "updatedAt": "2026-11-27T06:45:01.691Z",
+      "files": {"draws":"eu-euromillions/draws.json","latest":"eu-euromillions/latest.json","stats":"eu-euromillions/stats.json"}
+    },
+    {
+      "id": "kr-lotto645",
+      "name": "Lotto 6/45 (Korea)",
+      "operator": "Donghaeng Lottery (동행복권)",
+      "source": "dhlottery.co.kr",
+      "sourceUrl": "https://www.dhlottery.co.kr/lt645/result",
+      "drawCount": 1251,
+      "firstDate": "2002-12-07",
+      "latestDate": "2026-11-21",
+      "latestRound": 1251,
+      "updatedAt": "2026-11-27T06:47:48.910Z",
+      "files": {"draws":"kr-lotto645/draws.json","latest":"kr-lotto645/latest.json","stats":"kr-lotto645/stats.json"}
+    },
+    {
+      "id": "us-megamillions",
+      "name": "Mega Millions (US)",
+      "operator": "Mega Millions consortium",
+      "source": "data.ny.gov (New York State Gaming Commission), dataset 5xaw-6ayf",
+      "sourceUrl": "https://data.ny.gov/d/5xaw-6ayf",
+      "drawCount": 2560,
+      "firstDate": "2002-05-17",
+      "latestDate": "2026-11-24",
+      "updatedAt": "2026-11-27T06:44:48.348Z",
+      "files": {"draws":"us-megamillions/draws.json","latest":"us-megamillions/latest.json","stats":"us-megamillions/stats.json"}
+    },
+    {
+      "id": "us-powerball",
+      "name": "Powerball (US)",
+      "operator": "Multi-State Lottery Association",
+      "source": "data.ny.gov (New York State Gaming Commission), dataset d6yy-54nr",
+      "sourceUrl": "https://data.ny.gov/d/d6yy-54nr",
+      "drawCount": 2030,
+      "firstDate": "2010-02-03",
+      "latestDate": "2026-11-25",
+      "updatedAt": "2026-11-27T06:44:48.000Z",
+      "files": {"draws":"us-powerball/draws.json","latest":"us-powerball/latest.json","stats":"us-powerball/stats.json"}
+    }
+  ]
+}

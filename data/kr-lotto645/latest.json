@@ -1,0 +1,14 @@
+{
+  "game": "kr-lotto645",
+  "name": "Lotto 6/45 (Korea)",
+  "source": "dhlottery.co.kr",
+  "sourceUrl": "https://www.dhlottery.co.kr/lt645/result",
+  "updatedAt": "2026-11-27T06:47:48.910Z",
+  "draw": {
+    "round": 1251,
+    "date": "2026-11-21",
+    "numbers": [14,18,19,29,40,45],
+    "bonus": 1,
+    "extra": {"firstPrizeWinners":14,"firstPrizeAmountKRW":2068843286}
+  }
+}
