@@ -10,11 +10,23 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * 새 데이터를 기존 데이터에 합친다. 새 데이터끼리 같은 회차가 다르면 오류,
  * 기존과 다르면 새 값으로 바꾸고 경고를 남긴다(운영사 정정 가능성).
  */
+/**
+ * Apply the game's known source corrections (date typos) to incoming draws.
+ * 게임에 정의된 출처 오타 수정을 새 데이터에 적용한다.
+ */
+export function applyCorrections(game, draws) {
+  if (!game.corrections?.length) return draws;
+  return draws.map((d) => {
+    const fix = game.corrections.find((c) => c.round === d.round && c.from === d.date);
+    return fix ? { ...d, date: fix.to, extra: { ...d.extra, sourceDate: fix.from } } : d;
+  });
+}
+
 export function mergeDraws(game, existing, incoming) {
   const errors = [];
   const warnings = [];
   const fresh = new Map();
-  for (const d of incoming) {
+  for (const d of applyCorrections(game, incoming)) {
     const k = keyOf(game, d);
     if (fresh.has(k) && !same(fresh.get(k), d)) errors.push(`conflicting duplicate in source: ${k}`);
     fresh.set(k, d);
@@ -89,7 +101,11 @@ export function validateDraws(
 
     if (i > 0) {
       const prev = draws[i - 1];
-      if (d.date <= prev.date) errors.push(`${label}: date not after ${prev.date} / 날짜 순서 오류`);
+      // rounds decide the order; some games hold several contests on one day
+      // 회차가 순서를 정하는 게임은 같은 날 여러 회차가 있을 수 있다
+      const sameDayOk = game.sameDayDraws && game.hasRound && d.date === prev.date;
+      if (d.date < prev.date || (d.date === prev.date && !sameDayOk))
+        errors.push(`${label}: date not after ${prev.date} / 날짜 순서 오류`);
       // across an era change the previous era's (often weekly) gap still applies
       // 구간이 바뀌는 지점은 이전 구간(대개 주 1회)의 간격도 허용한다
       else if (dayDiff(prev.date, d.date) > Math.max(era.maxGapDays, eraFor(game, prev.date)?.maxGapDays ?? 0))

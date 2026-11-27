@@ -79,10 +79,12 @@ async function probeGame(game, { dataDir, log }) {
   const draws = await fetchRecent(game, existing, log);
   const merged = mergeDraws(game, [], draws);
   const errors = [...merged.errors, ...validateDraws(game, merged.draws, { partial: true })];
-  const onDisk = new Map(existing.map((d) => [d.date, JSON.stringify(d)]));
-  const overlap = merged.draws.filter((d) => onDisk.has(d.date));
+  // rounds when the game has them (several contests can share a date) / 회차가 있으면 회차로 비교
+  const key = (d) => (game.hasRound ? `r${d.round}` : d.date);
+  const onDisk = new Map(existing.map((d) => [key(d), JSON.stringify(d)]));
+  const overlap = merged.draws.filter((d) => onDisk.has(key(d)));
   for (const d of overlap)
-    if (onDisk.get(d.date) !== JSON.stringify(d)) errors.push(`${d.date}: differs from data on disk / 디스크 데이터와 다름`);
+    if (onDisk.get(key(d)) !== JSON.stringify(d)) errors.push(`${key(d)}: differs from data on disk / 디스크 데이터와 다름`);
   const last = lastOf(merged.draws);
   const info = `${merged.draws.length} draws, latest ${last?.date}${last?.round ? ` (round ${last.round})` : ''}, ${overlap.length} compared with disk / 디스크와 비교`;
   return { errors, info };

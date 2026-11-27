@@ -120,6 +120,7 @@ export const GAMES = {
     sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx',
     caixa: 'megasena',
     hasRound: true,
+    sameDayDraws: true, // catch-up contests can share a date / 밀린 회차는 같은 날 추첨될 수 있다
     drawDays: 'Tue, Thu 21:00 and Sun BRT (no Saturday draw since 2026-07)',
     backfill: { delayMs: 1500 },
     mainCount: 6,
@@ -134,6 +135,9 @@ export const GAMES = {
     sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx',
     caixa: 'lotofacil',
     hasRound: true,
+    // e.g. 3715 and 3716 both on 2026-06-20 (Caixa lists 3716's date as 3715's next draw)
+    // 예: 3715·3716 이 모두 2026-06-20 (카이샤 기록에서도 3715 의 다음 회차 날짜가 같은 날)
+    sameDayDraws: true,
     drawDays: 'Mon–Fri 21:00 and Sun BRT (no Saturday draw since 2026-07)',
     backfill: { delayMs: 1500 },
     mainCount: 15,
@@ -148,6 +152,14 @@ export const GAMES = {
     sourceUrl: 'https://loterias.caixa.gov.br/Paginas/Quina.aspx',
     caixa: 'quina',
     hasRound: true,
+    sameDayDraws: true, // e.g. 2153-2155 on 2009-11-25, 4906-4907 on 2019-02-20
+    // Source typos, fixed only while the source still says `from`; the original goes to extra.sourceDate.
+    // 출처의 날짜 오타. 출처 값이 `from` 일 때만 고치고 원래 값은 extra.sourceDate 에 남긴다.
+    corrections: [
+      // round 380 says 1997-03-12, between 379 (1998-03-08) and 381 (1998-03-15); 1998-03-12 is the Thursday draw
+      // 380회가 1997-03-12 로 되어 있으나 379회(1998-03-08)와 381회(1998-03-15) 사이: 1998-03-12(목) 의 오타
+      { round: 380, from: '1997-03-12', to: '1998-03-12' },
+    ],
     drawDays: 'Mon–Fri 21:00 and Sun BRT (no Saturday draw since 2026-07)',
     backfill: { delayMs: 1500 },
     mainCount: 5,

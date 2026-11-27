@@ -42,13 +42,16 @@ function berlinParts(ms) {
 }
 
 /**
- * Epoch ms -> Berlin calendar date. Uses Intl (handles DST and historic rules); without it,
- * shifts by 12 h, which is correct for any time between Berlin midnight and 10:00.
- * epoch ms 를 베를린 날짜로. Intl 로 서머타임·과거 규칙을 처리하고, 없으면 12시간을 더해
- * UTC 날짜를 쓴다 (베를린 자정~10시 사이 값이면 언제나 맞다).
+ * Epoch ms of a draw (Berlin midnight) -> Berlin calendar date, rounded to the nearest midnight.
+ * lotto.de sometimes stores midnight with the wrong offset: e.g. 1977-04-09 is 1977-04-08T22:00Z
+ * (midnight CEST), but Germany had no summer time in 1977, so in real Berlin time that is 23:00 on
+ * the 8th. Shifting by 6 h before taking the date absorbs such ±1-2 h errors.
+ * Without Intl, shifts by 12 h and takes the UTC date (also right for Berlin midnight ±2 h).
+ * 추첨 시각(베를린 자정)을 가장 가까운 자정의 날짜로. lotto.de 는 서머타임이 없던 1977년 등에도
+ * 서머타임 자정(22:00Z)을 쓰는 경우가 있어, 6시간을 더한 뒤 날짜를 잡아 1~2시간 오차를 흡수한다.
  */
 export function berlinDate(ms, { intl = true } = {}) {
-  const p = intl ? berlinParts(ms) : null;
+  const p = intl ? berlinParts(ms + 6 * 3600000) : null;
   if (p) return p.slice(0, 10);
   return new Date(ms + 12 * 3600000).toISOString().slice(0, 10);
 }

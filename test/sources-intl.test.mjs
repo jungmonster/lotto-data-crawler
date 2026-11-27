@@ -77,6 +77,17 @@ test('de: Berlin dates across DST and history (Intl)', () => {
   assert.equal(berlinMidnightMs('1985-10-06'), Date.UTC(1985, 9, 5, 23));
 });
 
+test('de: drawDate with a wrong summer-time offset still maps to the right day (1977, no DST)', () => {
+  // lotto.de returns 1977-04-08T22:00Z (midnight CEST) for the 1977-04-09 draw; Berlin was on CET
+  // lotto.de 는 1977-04-09 추첨을 22:00Z(서머타임 자정)로 주지만 1977년 베를린은 CET 였다
+  assert.equal(berlinDate(229384800000), '1977-04-09');
+  assert.equal(berlinMidnightMs('1977-04-09'), 229388400000); // what we request: real CET midnight
+  const draw = parseLottoDraws([{ drawDate: 229384800000, gameType: { name: 'LOTTO 6aus49 Samstag' },
+    drawNumbersCollection: [1, 2, 3, 4, 5, 6].map((drawNumber) => ({ drawNumber })), extraNumber: 7 }], '1977-04-09');
+  assert.equal(draw.date, '1977-04-09');
+  assert.equal(berlinDate(229384800000, { intl: false }), '1977-04-09');
+});
+
 test('de: DST fallback without Intl matches Intl since 1996', () => {
   assert.equal(euBerlinOffsetHours('2026-03-28'), 1);
   assert.equal(euBerlinOffsetHours('2026-03-29'), 1); // switch after midnight / 자정 이후 전환

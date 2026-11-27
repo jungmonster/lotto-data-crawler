@@ -145,3 +145,27 @@ test('backfill: a single failure is retried and the run goes on', async () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// ---- fixes after the first full backfill / 첫 전체 적재 후 수정 ----
+
+test('br: several contests on one date are allowed (rounds still consecutive), other games are not', () => {
+  const lf = (round, date) => ({ round, date, numbers: [1, 2, 4, 5, 7, 11, 12, 15, 17, 18, 21, 22, 23, 24, 25] });
+  const ok = [lf(1, '2026-06-18'), lf(2, '2026-06-20'), lf(3, '2026-06-20'), lf(4, '2026-06-22')];
+  assert.equal(v('br-lotofacil', ok), '');
+  assert.match(v('br-lotofacil', [lf(1, '2026-06-20'), lf(2, '2026-06-18')]), /date not after/);
+  assert.match(v('br-lotofacil', [lf(1, '2026-06-20'), lf(3, '2026-06-20')]), /not consecutive/);
+  const kr = (round, date) => ({ round, date, numbers: [1, 2, 3, 4, 5, 6], bonus: 7 });
+  assert.match(v('kr-lotto645', [kr(1, '2002-12-07'), kr(2, '2002-12-07')]), /date not after/);
+});
+
+test('br-quina: source typo of round 380 (1997-03-12 -> 1998-03-12) is corrected in merge', async () => {
+  const { mergeDraws } = await import('../src/validate.mjs');
+  const q = (round, date) => ({ round, date, numbers: [1, 7, 28, 48, 73] });
+  const { draws, errors } = mergeDraws(G('br-quina'), [], [q(381, '1998-03-15'), q(380, '1997-03-12'), q(379, '1998-03-08')]);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(draws.map((d) => [d.round, d.date]), [[379, '1998-03-08'], [380, '1998-03-12'], [381, '1998-03-15']]);
+  assert.deepEqual(draws[1].extra, { sourceDate: '1997-03-12' });
+  assert.equal(v('br-quina', draws, { partial: true }), '');
+  // only when the source still says the wrong date / 출처가 고쳐지면 그대로 둔다
+  assert.equal(mergeDraws(G('br-quina'), [], [q(380, '1998-03-12')]).draws[0].extra, undefined);
+});
