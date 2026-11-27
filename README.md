@@ -176,7 +176,7 @@ Caixa 1 per new round (1.5 s apart), Taiwan Lottery 1–2 monthly JSON requests 
 
 ### Initial load of Germany and Brazil (resumable backfill)
 
-lotto.de and Caixa need one request per draw (Germany ≈ 7,400, Brazil ≈ 14,100), so the first load runs once,
+lotto.de and Caixa need one request per draw (Germany ≈ 7,100, Brazil ≈ 14,100), so the first load runs once,
 separately from the scheduled job, with polite delays (lotto.de 1 s, Caixa 1.5 s; `--delay-ms` can only make it slower).
 Progress is saved to `.cache/backfill/<game>.json` (git-ignored) every 25 draws, on errors and on Ctrl-C / `kill`; running
 the same command again continues where it stopped. A failing request is retried with growing waits (1, 2, 4, 8, 15 min);
@@ -279,7 +279,7 @@ with, endorsed by or sponsored by any lottery operator.
   **한국 IP 머신**에서 `scripts/run-local.sh` 를 launchd 로 **매일 10:00**(전날 밤 독일·브라질·대만 추첨) + 토 21:30·일 09:00(한국) 실행. 새 회차가 없으면 커밋도 없다.
   plist 가 바뀌었으니 이미 설치했다면 `launchctl bootout` 후 위 설치 명령으로 다시 등록한다
 - **Actions 시험(probe)**: Actions → update → Run workflow 에서 `probe_games` 에 게임 id(쉼표 구분) 또는 `local` 을 넣으면 최근 몇 회차만 받아 검증·비교하고 **커밋하지 않는다**. 결과를 보고 Actions 로 옮길지 정한다
-- **초기 적재(독일·브라질)**: 회차마다 요청 1회(독일 약 7,400회, 브라질 약 14,100회)라 `scripts/backfill.mjs` 로 따로 한 번만 받는다. 독일 1초·브라질 1.5초 간격,
+- **초기 적재(독일·브라질)**: 회차마다 요청 1회(독일 약 7,100회, 브라질 약 14,100회)라 `scripts/backfill.mjs` 로 따로 한 번만 받는다. 독일 1초·브라질 1.5초 간격,
   `.cache/backfill/` 체크포인트로 중단 후 같은 명령으로 이어받기, 실패 시 1·2·4·8·15분 대기 후 재시도, `--commit` 이면 끝난 게임만 로컬 커밋(푸시 안 함)
 - **검증**: 개수·범위·중복·보너스 중복·날짜 순서·추첨 간격·회차 연속성·미래 날짜·이력 감소를 검사하고, **실패하면 파일을 덮어쓰지 않고 종료 코드 1**. 바뀐 게 있을 때만 커밋
 - **요청 최소화**: data.ny.gov 게임당 1회, FDJ 는 페이지+최신 아카이브 1개, 동행복권은 요청당 10회차·요청 간 1.2초(최초 전체 적재 126회),
