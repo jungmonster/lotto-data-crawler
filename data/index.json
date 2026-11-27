@@ -1,7 +1,20 @@
 {
-  "updatedAt": "2026-11-27T10:08:33.454Z",
+  "updatedAt": "2026-11-27T11:39:17.498Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
+    {
+      "id": "br-megasena",
+      "name": "Mega-Sena (Brazil)",
+      "operator": "Caixa Econômica Federal",
+      "source": "loterias.caixa.gov.br results API (unofficial copy)",
+      "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
+      "drawCount": 3091,
+      "firstDate": "1996-03-11",
+      "latestDate": "2026-11-26",
+      "latestRound": 3091,
+      "updatedAt": "2026-11-27T11:39:17.498Z",
+      "files": {"draws":"br-megasena/draws.json","latest":"br-megasena/latest.json","stats":"br-megasena/stats.json"}
+    },
     {
       "id": "de-eurojackpot",
       "name": "Eurojackpot",

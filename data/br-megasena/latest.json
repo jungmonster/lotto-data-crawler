@@ -1,0 +1,13 @@
+{
+  "game": "br-megasena",
+  "name": "Mega-Sena (Brazil)",
+  "source": "loterias.caixa.gov.br results API (unofficial copy)",
+  "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
+  "updatedAt": "2026-11-27T11:39:17.498Z",
+  "draw": {
+    "round": 3091,
+    "date": "2026-11-26",
+    "numbers": [4,19,22,23,28,37],
+    "extra": {"firstPrizeWinners":0,"firstPrizeAmountBRL":0}
+  }
+}
