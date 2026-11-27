@@ -1,0 +1,15 @@
+{
+  "name": "lotto-data-crawler",
+  "version": "1.0.0",
+  "description": "Lottery draw results (Korea Lotto 6/45, Powerball, Mega Millions, EuroMillions) as JSON / 복권 당첨 번호 JSON 데이터",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "test": "node --test",
+    "update": "node scripts/update.mjs",
+    "update:kr": "node scripts/update-kr.mjs",
+    "rebuild": "node scripts/rebuild.mjs"
+  }
+}

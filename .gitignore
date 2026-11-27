@@ -1,0 +1,10 @@
+# Secrets for local notifications / 로컬 알림용 비밀 값
+.env
+.env.*
+!.env.example
+
+node_modules/
+*.tmp
+*.log
+logs/
+.DS_Store

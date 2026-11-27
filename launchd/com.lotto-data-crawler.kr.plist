@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Korea Lotto 6/45 local updater (macOS launchd). The Mac's time zone must be KST.
+  Runs Saturday 21:30 (draw is ~20:35) and Sunday 09:00 as a retry.
+  Replace /path/to/lotto-data-crawler with your clone path before installing (see README).
+  한국 로또 로컬 갱신 (macOS launchd). 맥 시간대가 KST 여야 한다.
+  토 21:30(추첨 약 20:35) 실행, 일 09:00 재시도. 설치 전에 경로를 바꿔라 (README 참고).
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.lotto-data-crawler.kr</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/path/to/lotto-data-crawler/scripts/run-local.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/path/to/lotto-data-crawler</string>
+
+  <!-- launchd does not load your shell profile: make node and git findable. -->
+  <!-- launchd 는 셸 프로필을 읽지 않으므로 node·git 경로를 직접 준다. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+
+  <!-- Weekday: 0 = Sunday, 6 = Saturday / 0 = 일요일, 6 = 토요일 -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Weekday</key><integer>6</integer>
+      <key>Hour</key><integer>21</integer>
+      <key>Minute</key><integer>30</integer>
+    </dict>
+    <dict>
+      <key>Weekday</key><integer>0</integer>
+      <key>Hour</key><integer>9</integer>
+      <key>Minute</key><integer>0</integer>
+    </dict>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/lotto-data-crawler.kr.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/lotto-data-crawler.kr.log</string>
+</dict>
+</plist>
