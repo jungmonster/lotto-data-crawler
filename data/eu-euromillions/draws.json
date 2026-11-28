@@ -3,7 +3,7 @@
   "name": "EuroMillions",
   "source": "fdj.fr draw history archives (unofficial copy)",
   "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique",
-  "updatedAt": "2026-11-27T06:45:01.691Z",
+  "updatedAt": "2026-11-28T00:10:51.981Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"date":"2004-02-13","numbers":[16,29,32,36,41],"bonus":[7,9]},
@@ -2006,6 +2006,7 @@
     {"date":"2026-11-13","numbers":[16,27,32,41,45],"bonus":[2,12]},
     {"date":"2026-11-17","numbers":[35,37,38,46,48],"bonus":[1,2]},
     {"date":"2026-11-20","numbers":[8,21,24,36,49],"bonus":[1,8]},
-    {"date":"2026-11-24","numbers":[3,5,37,44,49],"bonus":[5,6]}
+    {"date":"2026-11-24","numbers":[3,5,37,44,49],"bonus":[5,6]},
+    {"date":"2026-11-27","numbers":[12,17,26,34,38],"bonus":[5,9]}
   ]
 }
