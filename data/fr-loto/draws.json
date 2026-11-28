@@ -3,7 +3,7 @@
   "name": "Loto (France)",
   "source": "fdj.fr Loto draw history archives (unofficial copy)",
   "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/loto/historique",
-  "updatedAt": "2026-11-27T09:47:32.369Z",
+  "updatedAt": "2026-11-28T22:34:07.149Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"date":"1976-05-19","numbers":[15,27,31,33,36,48],"bonus":34,"extra":{"drawId":1976001}},
@@ -5816,6 +5816,7 @@
     {"date":"2026-11-18","numbers":[12,17,38,41,45],"bonus":7,"extra":{"drawId":26138}},
     {"date":"2026-11-21","numbers":[7,12,25,40,46],"bonus":9,"extra":{"drawId":26139}},
     {"date":"2026-11-23","numbers":[2,10,24,30,45],"bonus":1,"extra":{"drawId":26140}},
-    {"date":"2026-11-25","numbers":[9,15,20,35,42],"bonus":8,"extra":{"drawId":26141}}
+    {"date":"2026-11-25","numbers":[9,15,20,35,42],"bonus":8,"extra":{"drawId":26141}},
+    {"date":"2026-11-28","numbers":[15,24,32,41,49],"bonus":3,"extra":{"drawId":26142}}
   ]
 }
