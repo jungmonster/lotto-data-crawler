@@ -139,7 +139,7 @@ so `@main` usually serves new draws within minutes. / 푸시가 성공하면 바
 | what | where | when |
 |---|---|---|
 | Powerball, Mega Millions, EuroMillions, Loto (France) | GitHub Actions (`.github/workflows/update.yml`) | daily 10:30 and 16:30 UTC, plus manual `workflow_dispatch` |
-| Korea, Germany, Brazil, Taiwan | a machine with a Korean IP (`scripts/run-local.sh` → `scripts/update-local.mjs`, launchd) | **daily 10:00 KST**, plus Saturday 21:30 KST and Sunday 09:00 KST for Korea |
+| Korea, Germany, Brazil, Taiwan | a machine with a Korean IP (`scripts/run-local.sh` → `scripts/update-local.mjs`, launchd) | **daily 10:00 KST**, plus Saturday 22:30 KST for Korea |
 
 | Actions cron (UTC) | KST | catches |
 |---|---|---|
@@ -153,7 +153,7 @@ locally for now; use the probe below to test them on Actions before moving them.
 | local run (KST) | catches |
 |---|---|
 | daily 10:00 | Germany: 6aus49 Wed/Sat and Eurojackpot Tue/Fri evening CET (= ~02:00–05:00 KST next day); Brazil: 21:00 BRT draws (= 09:00 KST next day) and Sunday draws; Taiwan: 20:30 TST draws of the previous evening (= 21:30 KST) |
-| Saturday 21:30, Sunday 09:00 | Korea Lotto (draw ~20:35 KST), retry |
+| Saturday 22:30 | Korea Lotto (draw ~20:35 KST); the daily 10:00 run retries. A fetch error before a draw is due is logged as WARN without an alert |
 
 A run without new draws changes no file and makes no commit, so running every day is harmless (about 10 requests).
 
@@ -276,7 +276,7 @@ with, endorsed by or sponsored by any lottery operator.
   **독일 6aus49·브라질 3종은 `bonus` 키가 없다**(슈퍼넘버·추가번호·1등 정보는 `extra`). 브라질은 `round`(회차)가 있다. 독일 6aus49 에서 lotto.de 가 섞어 주는 수요일 "7 aus 38"(1982-04-28~1986-05-28, 214회)은 뺐다. 브라질은 같은 날 여러 회차가 있을 수 있다
 - **규칙 변경**: 검증은 추첨일 당시 규칙으로, 통계는 **현재 규칙 구간만** 씁니다(파워볼 2015-10-07~, 메가밀리언 2025-04-08~, 유로밀리언 2016-09-27~, 프랑스 2008-10-06~, 유로잭팟 2022-03-25~). 위 "Rule changes" 표 참고
 - **갱신**: 미국·유럽·프랑스는 GitHub Actions 가 매일 10:30·16:30 UTC(19:30·01:30 KST)에 실행. 한국(해외 IP 차단 가능성)과 독일·브라질·대만(미국 러너 동작 미확인)은
-  **한국 IP 머신**에서 `scripts/run-local.sh` 를 launchd 로 **매일 10:00**(전날 밤 독일·브라질·대만 추첨) + 토 21:30·일 09:00(한국) 실행. 새 회차가 없으면 커밋도 없다.
+  **한국 IP 머신**에서 `scripts/run-local.sh` 를 launchd 로 **매일 10:00**(전날 밤 독일·브라질·대만 추첨) + 토 22:30(한국) 실행. 새 회차가 나올 때가 아닌데 출처가 응답하지 않으면 WARN 만 남기고 알리지 않는다(다음 실행에서 재시도). 새 회차가 없으면 커밋도 없다.
   plist 가 바뀌었으니 이미 설치했다면 `launchctl bootout` 후 위 설치 명령으로 다시 등록한다
 - **Actions 시험(probe)**: Actions → update → Run workflow 에서 `probe_games` 에 게임 id(쉼표 구분) 또는 `local` 을 넣으면 최근 몇 회차만 받아 검증·비교하고 **커밋하지 않는다**. 결과를 보고 Actions 로 옮길지 정한다
 - **초기 적재(독일·브라질)**: 회차마다 요청 1회(독일 약 7,100회, 브라질 약 14,100회)라 `scripts/backfill.mjs` 로 따로 한 번만 받는다. 독일 1초·브라질 1.5초 간격,

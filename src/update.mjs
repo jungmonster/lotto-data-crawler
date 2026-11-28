@@ -92,8 +92,19 @@ async function probeGame(game, { dataDir, log }) {
   return { errors, info };
 }
 
+/**
+ * True when a new draw should already exist: more than the current era's maxGapDays + graceDays
+ * since the latest stored draw date (UTC midnight). Missing data counts as overdue.
+ * 마지막 회차 날짜(UTC 자정)로부터 현재 구간의 maxGapDays + graceDays 를 넘겼으면 새 회차가 있어야 할 때다.
+ */
+export function isOverdue(game, latestDate, nowMs, graceDays = 0.5) {
+  if (!latestDate) return true;
+  const gap = game.eras.at(-1).maxGapDays;
+  return (nowMs - Date.parse(`${latestDate}T00:00:00Z`)) / 86_400_000 > gap + graceDays;
+}
+
 /** @returns {Promise<boolean>} true when every game succeeded / 모든 게임 성공 시 true */
-export async function runUpdate({ games, dataDir = 'data', dryRun = false, probe = false, log = console.log }) {
+export async function runUpdate({ games, dataDir = 'data', dryRun = false, probe = false, log = console.log, now = Date.now }) {
   mkdirSync(dataDir, { recursive: true });
   let ok = true;
   for (const id of games) {
@@ -122,6 +133,13 @@ export async function runUpdate({ games, dataDir = 'data', dryRun = false, probe
       const res = applyIncoming(game, incoming, { dataDir, dryRun, log, reqs: counter.requests - before });
       if (!res.ok) ok = false;
     } catch (err) {
+      const latest = loadDraws(dataDir, id)?.draws?.at(-1)?.date;
+      if (!probe && !isOverdue(game, latest, now())) {
+        // the source is down but no new draw is due yet: retry next run without alerting
+        // 출처가 응답하지 않지만 아직 새 회차가 나올 때가 아니다: 알리지 않고 다음 실행에서 다시 받는다
+        log(`WARN ${id}: ${err.message}; latest ${latest}, not due yet, retry next run / 아직 새 회차 전, 다음 실행에서 재시도 (requests: ${counter.requests - before})`);
+        continue;
+      }
       ok = false;
       log(`FAIL ${id}: ${err.message} (requests: ${counter.requests - before})`);
     }
