@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T22:34:07.149Z",
+  "updatedAt": "2026-11-29T01:01:04.139Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -59,10 +59,10 @@
       "operator": "Deutscher Lotto- und Totoblock (DLTB)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/lotto-6aus49/lottozahlen",
-      "drawCount": 5824,
+      "drawCount": 5825,
       "firstDate": "1955-10-09",
-      "latestDate": "2026-11-25",
-      "updatedAt": "2026-11-27T20:56:13.119Z",
+      "latestDate": "2026-11-28",
+      "updatedAt": "2026-11-29T01:01:04.139Z",
       "files": {"draws":"de-lotto6aus49/draws.json","latest":"de-lotto6aus49/latest.json","stats":"de-lotto6aus49/stats.json"}
     },
     {

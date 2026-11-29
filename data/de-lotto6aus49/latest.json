@@ -3,10 +3,10 @@
   "name": "LOTTO 6aus49 (Germany)",
   "source": "lotto.de draw statistics (unofficial copy)",
   "sourceUrl": "https://www.lotto.de/lotto-6aus49/lottozahlen",
-  "updatedAt": "2026-11-27T20:56:13.119Z",
+  "updatedAt": "2026-11-29T01:01:04.139Z",
   "draw": {
-    "date": "2026-11-25",
-    "numbers": [3,6,14,16,24,43],
-    "extra": {"superNumber":6}
+    "date": "2026-11-28",
+    "numbers": [10,13,15,27,35,45],
+    "extra": {"superNumber":3}
   }
 }
