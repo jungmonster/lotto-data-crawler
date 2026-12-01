@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T23:33:56.704Z",
+  "updatedAt": "2026-12-01T01:01:02.941Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -120,10 +120,10 @@
       "operator": "Taiwan Lottery Co. (台灣彩券)",
       "source": "taiwanlottery.com yearly result archives and monthly results (unofficial copy)",
       "sourceUrl": "https://www.taiwanlottery.com/lotto/result/super_lotto638",
-      "drawCount": 1967,
+      "drawCount": 1968,
       "firstDate": "2008-01-24",
-      "latestDate": "2026-11-26",
-      "updatedAt": "2026-11-27T09:48:44.510Z",
+      "latestDate": "2026-11-30",
+      "updatedAt": "2026-12-01T01:01:02.941Z",
       "files": {"draws":"tw-superlotto638/draws.json","latest":"tw-superlotto638/latest.json","stats":"tw-superlotto638/stats.json"}
     },
     {
