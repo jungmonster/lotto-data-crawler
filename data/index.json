@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T01:01:02.941Z",
+  "updatedAt": "2026-12-02T01:00:59.678Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -47,10 +47,10 @@
       "operator": "Eurojackpot (WestLotto and partner lotteries)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
-      "drawCount": 1011,
+      "drawCount": 1012,
       "firstDate": "2012-03-23",
-      "latestDate": "2026-11-27",
-      "updatedAt": "2026-11-27T20:57:03.593Z",
+      "latestDate": "2026-12-01",
+      "updatedAt": "2026-12-02T01:00:07.834Z",
       "files": {"draws":"de-eurojackpot/draws.json","latest":"de-eurojackpot/latest.json","stats":"de-eurojackpot/stats.json"}
     },
     {
@@ -108,10 +108,10 @@
       "operator": "Taiwan Lottery Co. (台灣彩券)",
       "source": "taiwanlottery.com yearly result archives and monthly results (unofficial copy)",
       "sourceUrl": "https://www.taiwanlottery.com/lotto/result/lotto649",
-      "drawCount": 2191,
+      "drawCount": 2192,
       "firstDate": "2007-01-02",
-      "latestDate": "2026-11-27",
-      "updatedAt": "2026-11-27T20:57:09.628Z",
+      "latestDate": "2026-12-01",
+      "updatedAt": "2026-12-02T01:00:59.678Z",
       "files": {"draws":"tw-lotto649/draws.json","latest":"tw-lotto649/latest.json","stats":"tw-lotto649/stats.json"}
     },
     {
