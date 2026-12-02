@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T08:10:52.974Z",
+  "updatedAt": "2026-12-02T14:03:16.389Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -132,10 +132,10 @@
       "operator": "Mega Millions consortium",
       "source": "data.ny.gov (New York State Gaming Commission), dataset 5xaw-6ayf",
       "sourceUrl": "https://data.ny.gov/d/5xaw-6ayf",
-      "drawCount": 2561,
+      "drawCount": 2562,
       "firstDate": "2002-05-17",
-      "latestDate": "2026-11-27",
-      "updatedAt": "2026-11-28T18:22:25.563Z",
+      "latestDate": "2026-12-01",
+      "updatedAt": "2026-12-02T14:03:16.389Z",
       "files": {"draws":"us-megamillions/draws.json","latest":"us-megamillions/latest.json","stats":"us-megamillions/stats.json"}
     },
     {
