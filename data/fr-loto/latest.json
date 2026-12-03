@@ -3,11 +3,11 @@
   "name": "Loto (France)",
   "source": "fdj.fr Loto draw history archives (unofficial copy)",
   "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/loto/historique",
-  "updatedAt": "2026-11-30T23:33:56.704Z",
+  "updatedAt": "2026-12-03T12:48:07.672Z",
   "draw": {
-    "date": "2026-11-30",
-    "numbers": [15,17,22,26,39],
-    "bonus": 9,
-    "extra": {"drawId":26143}
+    "date": "2026-12-02",
+    "numbers": [9,26,39,44,49],
+    "bonus": 2,
+    "extra": {"drawId":26144}
   }
 }
