@@ -3,10 +3,10 @@
   "name": "EuroMillions",
   "source": "fdj.fr draw history archives (unofficial copy)",
   "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique",
-  "updatedAt": "2026-12-02T08:10:52.974Z",
+  "updatedAt": "2026-12-04T23:27:31.058Z",
   "draw": {
-    "date": "2026-12-01",
-    "numbers": [10,14,15,17,23],
-    "bonus": [8,12]
+    "date": "2026-12-04",
+    "numbers": [2,10,16,36,50],
+    "bonus": [9,10]
   }
 }
