@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T23:27:31.058Z",
+  "updatedAt": "2026-12-05T13:30:09.194Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -47,10 +47,10 @@
       "operator": "Eurojackpot (WestLotto and partner lotteries)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
-      "drawCount": 1012,
+      "drawCount": 1013,
       "firstDate": "2012-03-23",
-      "latestDate": "2026-12-01",
-      "updatedAt": "2026-12-02T01:00:07.834Z",
+      "latestDate": "2026-12-04",
+      "updatedAt": "2026-12-05T13:30:09.194Z",
       "files": {"draws":"de-eurojackpot/draws.json","latest":"de-eurojackpot/latest.json","stats":"de-eurojackpot/stats.json"}
     },
     {
@@ -95,11 +95,11 @@
       "operator": "Donghaeng Lottery (동행복권)",
       "source": "dhlottery.co.kr",
       "sourceUrl": "https://www.dhlottery.co.kr/lt645/result",
-      "drawCount": 1252,
+      "drawCount": 1253,
       "firstDate": "2002-12-07",
-      "latestDate": "2026-11-28",
-      "latestRound": 1252,
-      "updatedAt": "2026-11-28T13:30:03.302Z",
+      "latestDate": "2026-12-05",
+      "latestRound": 1253,
+      "updatedAt": "2026-12-05T13:30:06.378Z",
       "files": {"draws":"kr-lotto645/draws.json","latest":"kr-lotto645/latest.json","stats":"kr-lotto645/stats.json"}
     },
     {
