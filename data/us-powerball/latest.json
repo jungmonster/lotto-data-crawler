@@ -3,16 +3,16 @@
   "name": "Powerball (US)",
   "source": "data.ny.gov (New York State Gaming Commission), dataset d6yy-54nr",
   "sourceUrl": "https://data.ny.gov/d/d6yy-54nr",
-  "updatedAt": "2026-12-03T12:48:03.591Z",
+  "updatedAt": "2026-12-06T18:49:56.430Z",
   "draw": {
-    "date": "2026-12-02",
-    "numbers": [1,28,34,39,44],
-    "bonus": 16,
+    "date": "2026-12-05",
+    "numbers": [3,8,36,38,44],
+    "bonus": 7,
     "extra": {
-      "multiplier": 4,
+      "multiplier": 2,
       "doublePlay": {
-        "numbers": [5,8,17,24,66],
-        "bonus": 12
+        "numbers": [5,14,31,33,50],
+        "bonus": 24
       }
     }
   }
