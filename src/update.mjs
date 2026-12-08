@@ -99,7 +99,8 @@ async function probeGame(game, { dataDir, log }) {
  */
 export function isOverdue(game, latestDate, nowMs, graceDays = 0.5) {
   if (!latestDate) return true;
-  const gap = game.eras.at(-1).maxGapDays;
+  // alertAfterDays: 평소 추첨 간격 기준 알림 기한. 없으면 검증용 maxGapDays 를 쓴다
+  const gap = game.alertAfterDays ?? game.eras.at(-1).maxGapDays;
   return (nowMs - Date.parse(`${latestDate}T00:00:00Z`)) / 86_400_000 > gap + graceDays;
 }
 

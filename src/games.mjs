@@ -130,6 +130,8 @@ export const GAMES = {
     backfill: { delayMs: 1500 },
     mainCount: 6,
     bonusCount: 0,
+    // 출처가 막혀도 이 날수(+0.5일)가 지나면 실패로 알린다(eras.maxGapDays 는 검증용이라 너무 길다)
+    alertAfterDays: 4,
     eras: [{ from: '1996-03-11', mainMax: 60, maxGapDays: 31 }],
   },
   'br-lotofacil': {
@@ -147,6 +149,8 @@ export const GAMES = {
     backfill: { delayMs: 1500 },
     mainCount: 15,
     bonusCount: 0,
+    // 출처가 막혀도 이 날수(+0.5일)가 지나면 실패로 알린다(eras.maxGapDays 는 검증용이라 너무 길다)
+    alertAfterDays: 3,
     eras: [{ from: '2003-09-29', mainMax: 25, maxGapDays: 31 }],
   },
   'br-quina': {
@@ -169,6 +173,8 @@ export const GAMES = {
     backfill: { delayMs: 1500 },
     mainCount: 5,
     bonusCount: 0,
+    // 출처가 막혀도 이 날수(+0.5일)가 지나면 실패로 알린다(eras.maxGapDays 는 검증용이라 너무 길다)
+    alertAfterDays: 3,
     eras: [{ from: '1994-03-13', mainMax: 80, maxGapDays: 31 }],
   },
   'tw-lotto649': {
@@ -183,6 +189,8 @@ export const GAMES = {
     mainCount: 6,
     bonusCount: 1, // special number from the same 1-49 pool / 특별번호는 같은 공
     bonusFromMainPool: true,
+    // 출처가 막혀도 이 날수(+0.5일)가 지나면 실패로 알린다(eras.maxGapDays 는 검증용이라 너무 길다)
+    alertAfterDays: 4,
     eras: [{ from: '2004-01-05', mainMax: 49, bonusMax: 49, maxGapDays: 7 }],
   },
   'tw-superlotto638': {
@@ -196,6 +204,8 @@ export const GAMES = {
     drawDays: 'Mon, Thu 20:30 TST',
     mainCount: 6,
     bonusCount: 1, // second zone 1-8 / 2구역 1–8
+    // 출처가 막혀도 이 날수(+0.5일)가 지나면 실패로 알린다(eras.maxGapDays 는 검증용이라 너무 길다)
+    alertAfterDays: 4,
     eras: [{ from: '2008-01-24', mainMax: 38, bonusMax: 8, maxGapDays: 7 }],
   },
 };

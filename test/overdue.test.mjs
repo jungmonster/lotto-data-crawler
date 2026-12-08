@@ -16,3 +16,12 @@ test('Korea: after the Saturday 22:30 run the new draw is due / 토 22:30 이후
 test('missing data is overdue / 데이터가 없으면 알림', () => {
   assert.equal(isOverdue(kr, undefined, Date.now()), true);
 });
+
+test('alertAfterDays: 브라질은 검증용 31일이 아니라 며칠 안에 알린다', () => {
+  const ms = GAMES['br-megasena'];
+  assert.equal(isOverdue(ms, '2026-11-26', Date.parse('2026-11-29T01:00:00Z')), false);
+  assert.equal(isOverdue(ms, '2026-11-26', Date.parse('2026-12-01T01:00:00Z')), true);
+  const tw = GAMES['tw-lotto649'];
+  assert.equal(isOverdue(tw, '2026-12-01', Date.parse('2026-12-05T01:00:00Z')), false);
+  assert.equal(isOverdue(tw, '2026-12-01', Date.parse('2026-12-06T01:00:00Z')), true);
+});
