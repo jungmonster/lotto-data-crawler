@@ -40,8 +40,41 @@ export function parseCaixa(json) {
   return draw;
 }
 
-export async function fetchCaixaRound(slug, round) {
-  return parseCaixa(await fetchWithRetry(caixaUrl(slug, round), { headers: HEADERS }));
+// Fallback: the community loterias-api (github.com/guto-alves/loterias-api), a mirror of the same Caixa
+// results. Caixa's bot protection has returned 403 to every automated client since late 2026-11.
+// 예비 출처: 카이샤 결과를 옮겨 두는 공개 API. 2026-11 말부터 카이샤가 자동 요청을 403 으로 막는다.
+export const MIRROR = 'https://loteriascaixa-api.herokuapp.com/api';
+export const mirrorUrl = (slug, round) => `${MIRROR}/${slug}/${round ?? 'latest'}`;
+
+/** Mirror JSON -> the same shape parseCaixa reads. / 예비 출처 JSON 을 parseCaixa 형식으로. */
+export function fromMirror(json) {
+  if (!json || !Number.isInteger(json.concurso) || !Array.isArray(json.dezenas))
+    throw new Error('Unexpected loterias-api response / 예비 출처 응답이 예상과 다름');
+  return {
+    numero: json.concurso,
+    dataApuracao: json.data,
+    listaDezenas: json.dezenas,
+    listaRateioPremio: (json.premiacoes ?? []).map((p) => ({
+      faixa: p.faixa,
+      numeroDeGanhadores: p.ganhadores,
+      valorPremio: p.valorPremio,
+    })),
+  };
+}
+
+// Once the official API fails in this process, go straight to the mirror. / 공식이 한 번 실패하면 이 실행 동안은 예비 출처만 쓴다.
+const state = { officialDown: false };
+
+export async function fetchCaixaRound(slug, round, { log = () => {} } = {}) {
+  if (!state.officialDown) {
+    try {
+      return parseCaixa(await fetchWithRetry(caixaUrl(slug, round), { headers: HEADERS, retries: 1 }));
+    } catch (err) {
+      state.officialDown = true;
+      log(`  br: official API failed (${err.message}), using loterias-api mirror / 공식 실패, 예비 출처 사용`);
+    }
+  }
+  return parseCaixa(fromMirror(await fetchWithRetry(mirrorUrl(slug, round), { retries: 2 })));
 }
 
 /**
@@ -50,7 +83,7 @@ export async function fetchCaixaRound(slug, round) {
  * 마지막 회차 이후: 최신 결과를 받고 그 사이 빠진 회차를 하나씩 받는다 (보통 1~2회).
  */
 export async function fetchCaixaSince(slug, lastRound, { log = () => {} } = {}) {
-  const latest = await fetchCaixaRound(slug);
+  const latest = await fetchCaixaRound(slug, undefined, { log });
   const out = latest.round > lastRound ? [latest] : [];
   try {
     for (let r = lastRound + 1; r < latest.round; r++) {

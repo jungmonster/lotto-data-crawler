@@ -194,3 +194,16 @@ test('tw: monthly JSON, "no data yet" is empty, bad responses throw', () => {
   assert.deepEqual(parseTwMonth({ rtCode: 9999, rtMsg: '尚無此資料', content: null }, TW649), []);
   assert.throws(() => parseTwMonth({ rtCode: 0, content: {} }, TW649), /Unexpected/);
 });
+
+test('fromMirror: 예비 출처(loterias-api) 응답을 공식과 같은 회차로', async () => {
+  const { fromMirror } = await import('../src/sources/caixa.mjs');
+  const mirror = {
+    concurso: 3091, data: '26/11/2026', dezenas: ['04', '19', '22', '23', '28', '37'],
+    premiacoes: [{ descricao: '6 acertos', faixa: 1, ganhadores: 0, valorPremio: 0 }, { faixa: 2, ganhadores: 64, valorPremio: 25521.49 }],
+  };
+  assert.deepEqual(parseCaixa(fromMirror(mirror)), {
+    round: 3091, date: '2026-11-26', numbers: [4, 19, 22, 23, 28, 37],
+    extra: { firstPrizeWinners: 0, firstPrizeAmountBRL: 0 },
+  });
+  assert.throws(() => fromMirror({ error: 'x' }));
+});
