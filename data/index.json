@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:27:07.985Z",
+  "updatedAt": "2026-12-08T22:00:40.401Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -71,10 +71,10 @@
       "operator": "EuroMillions (FDJ and partner lotteries)",
       "source": "fdj.fr draw history archives (unofficial copy)",
       "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique",
-      "drawCount": 2004,
+      "drawCount": 2005,
       "firstDate": "2004-02-13",
-      "latestDate": "2026-12-04",
-      "updatedAt": "2026-12-04T23:27:31.058Z",
+      "latestDate": "2026-12-08",
+      "updatedAt": "2026-12-08T22:00:40.401Z",
       "files": {"draws":"eu-euromillions/draws.json","latest":"eu-euromillions/latest.json","stats":"eu-euromillions/stats.json"}
     },
     {
@@ -144,10 +144,10 @@
       "operator": "Multi-State Lottery Association",
       "source": "data.ny.gov (New York State Gaming Commission), dataset d6yy-54nr",
       "sourceUrl": "https://data.ny.gov/d/d6yy-54nr",
-      "drawCount": 2034,
+      "drawCount": 2035,
       "firstDate": "2010-02-03",
-      "latestDate": "2026-12-05",
-      "updatedAt": "2026-12-06T18:49:56.430Z",
+      "latestDate": "2026-12-07",
+      "updatedAt": "2026-12-08T22:00:37.356Z",
       "files": {"draws":"us-powerball/draws.json","latest":"us-powerball/latest.json","stats":"us-powerball/stats.json"}
     }
   ]
