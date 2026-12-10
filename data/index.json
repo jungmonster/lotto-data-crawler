@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T01:01:20.442Z",
+  "updatedAt": "2026-12-10T01:02:52.314Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -83,10 +83,10 @@
       "operator": "Française des Jeux (FDJ)",
       "source": "fdj.fr Loto draw history archives (unofficial copy)",
       "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/loto/historique",
-      "drawCount": 5816,
+      "drawCount": 5817,
       "firstDate": "1976-05-19",
-      "latestDate": "2026-12-07",
-      "updatedAt": "2026-12-07T23:58:14.019Z",
+      "latestDate": "2026-12-09",
+      "updatedAt": "2026-12-10T01:02:52.314Z",
       "files": {"draws":"fr-loto/draws.json","latest":"fr-loto/latest.json","stats":"fr-loto/stats.json"}
     },
     {
@@ -132,10 +132,10 @@
       "operator": "Mega Millions consortium",
       "source": "data.ny.gov (New York State Gaming Commission), dataset 5xaw-6ayf",
       "sourceUrl": "https://data.ny.gov/d/5xaw-6ayf",
-      "drawCount": 2563,
+      "drawCount": 2564,
       "firstDate": "2002-05-17",
-      "latestDate": "2026-12-04",
-      "updatedAt": "2026-12-05T18:52:06.677Z",
+      "latestDate": "2026-12-08",
+      "updatedAt": "2026-12-10T01:02:47.715Z",
       "files": {"draws":"us-megamillions/draws.json","latest":"us-megamillions/latest.json","stats":"us-megamillions/stats.json"}
     },
     {
