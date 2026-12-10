@@ -3,7 +3,7 @@
   "name": "Mega-Sena (Brazil)",
   "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
   "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
-  "updatedAt": "2026-12-08T06:26:48.335Z",
+  "updatedAt": "2026-12-10T01:01:12.838Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"round":1,"date":"1996-03-11","numbers":[4,5,30,33,41,52],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
@@ -3099,6 +3099,8 @@
     {"round":3091,"date":"2026-11-26","numbers":[4,19,22,23,28,37],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
     {"round":3092,"date":"2026-11-29","numbers":[3,29,30,39,44,51],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
     {"round":3093,"date":"2026-12-01","numbers":[9,11,20,32,40,49],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
-    {"round":3094,"date":"2026-12-03","numbers":[1,9,17,22,28,53],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}}
+    {"round":3094,"date":"2026-12-03","numbers":[1,9,17,22,28,53],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
+    {"round":3095,"date":"2026-12-06","numbers":[33,36,44,46,47,60],"extra":{"firstPrizeWinners":1,"firstPrizeAmountBRL":128180747.88}},
+    {"round":3096,"date":"2026-12-08","numbers":[28,30,36,44,53,59],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}}
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:00:09.421Z",
+  "updatedAt": "2026-12-10T01:01:20.442Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3846,
+      "drawCount": 3849,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-04",
-      "latestRound": 3846,
-      "updatedAt": "2026-12-08T06:26:58.995Z",
+      "latestDate": "2026-12-08",
+      "latestRound": 3849,
+      "updatedAt": "2026-12-10T01:01:16.821Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -21,11 +21,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
-      "drawCount": 3094,
+      "drawCount": 3096,
       "firstDate": "1996-03-11",
-      "latestDate": "2026-12-03",
-      "latestRound": 3094,
-      "updatedAt": "2026-12-08T06:26:48.335Z",
+      "latestDate": "2026-12-08",
+      "latestRound": 3096,
+      "updatedAt": "2026-12-10T01:01:12.838Z",
       "files": {"draws":"br-megasena/draws.json","latest":"br-megasena/latest.json","stats":"br-megasena/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7178,
+      "drawCount": 7181,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-04",
-      "latestRound": 7178,
-      "updatedAt": "2026-12-08T06:27:07.985Z",
+      "latestDate": "2026-12-08",
+      "latestRound": 7181,
+      "updatedAt": "2026-12-10T01:01:20.442Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
@@ -59,10 +59,10 @@
       "operator": "Deutscher Lotto- und Totoblock (DLTB)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/lotto-6aus49/lottozahlen",
-      "drawCount": 5827,
+      "drawCount": 5828,
       "firstDate": "1955-10-09",
-      "latestDate": "2026-12-05",
-      "updatedAt": "2026-12-06T01:03:58.094Z",
+      "latestDate": "2026-12-09",
+      "updatedAt": "2026-12-10T01:01:04.659Z",
       "files": {"draws":"de-lotto6aus49/draws.json","latest":"de-lotto6aus49/latest.json","stats":"de-lotto6aus49/stats.json"}
     },
     {

@@ -3,7 +3,7 @@
   "name": "Quina (Brazil)",
   "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
   "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-  "updatedAt": "2026-12-08T06:27:07.985Z",
+  "updatedAt": "2026-12-10T01:01:20.442Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"round":1,"date":"1994-03-13","numbers":[25,45,60,76,79],"extra":{"firstPrizeWinners":3,"firstPrizeAmountBRL":75731225}},
@@ -7183,6 +7183,9 @@
     {"round":7175,"date":"2026-12-01","numbers":[28,36,54,59,69],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
     {"round":7176,"date":"2026-12-02","numbers":[5,14,30,37,61],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
     {"round":7177,"date":"2026-12-03","numbers":[34,49,50,59,71],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
-    {"round":7178,"date":"2026-12-04","numbers":[20,23,26,48,79],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}}
+    {"round":7178,"date":"2026-12-04","numbers":[20,23,26,48,79],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
+    {"round":7179,"date":"2026-12-06","numbers":[16,19,20,35,68],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
+    {"round":7180,"date":"2026-12-07","numbers":[15,23,29,30,74],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}},
+    {"round":7181,"date":"2026-12-08","numbers":[19,49,61,63,76],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}}
   ]
 }
