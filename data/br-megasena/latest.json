@@ -3,11 +3,11 @@
   "name": "Mega-Sena (Brazil)",
   "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
   "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
-  "updatedAt": "2026-12-10T01:01:12.838Z",
+  "updatedAt": "2026-12-12T01:00:13.682Z",
   "draw": {
-    "round": 3096,
-    "date": "2026-12-08",
-    "numbers": [28,30,36,44,53,59],
+    "round": 3097,
+    "date": "2026-12-10",
+    "numbers": [8,12,33,37,39,60],
     "extra": {"firstPrizeWinners":0,"firstPrizeAmountBRL":0}
   }
 }

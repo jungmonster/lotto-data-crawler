@@ -3,7 +3,7 @@
   "name": "Lotofácil (Brazil)",
   "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
   "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-  "updatedAt": "2026-12-10T01:01:16.821Z",
+  "updatedAt": "2026-12-12T01:00:15.959Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"round":1,"date":"2003-09-29","numbers":[2,3,5,6,9,10,11,13,14,16,18,20,23,24,25],"extra":{"firstPrizeWinners":5,"firstPrizeAmountBRL":49765.82}},
@@ -3854,6 +3854,8 @@
     {"round":3846,"date":"2026-12-04","numbers":[1,2,6,8,10,11,12,15,16,17,20,21,22,23,24],"extra":{"firstPrizeWinners":1,"firstPrizeAmountBRL":4687299.42}},
     {"round":3847,"date":"2026-12-06","numbers":[1,2,5,8,9,11,13,14,15,16,17,18,20,23,24],"extra":{"firstPrizeWinners":1,"firstPrizeAmountBRL":1862078.17}},
     {"round":3848,"date":"2026-12-07","numbers":[3,4,5,6,7,8,10,13,14,16,17,19,22,23,25],"extra":{"firstPrizeWinners":3,"firstPrizeAmountBRL":533698.34}},
-    {"round":3849,"date":"2026-12-08","numbers":[1,2,5,8,10,11,12,14,15,16,18,19,20,21,23],"extra":{"firstPrizeWinners":2,"firstPrizeAmountBRL":715116.01}}
+    {"round":3849,"date":"2026-12-08","numbers":[1,2,5,8,10,11,12,14,15,16,18,19,20,21,23],"extra":{"firstPrizeWinners":2,"firstPrizeAmountBRL":715116.01}},
+    {"round":3850,"date":"2026-12-09","numbers":[1,4,5,7,8,9,12,13,14,15,16,17,19,20,24],"extra":{"firstPrizeWinners":1,"firstPrizeAmountBRL":6340210.23}},
+    {"round":3851,"date":"2026-12-10","numbers":[1,5,8,10,11,13,14,16,18,19,20,21,22,23,24],"extra":{"firstPrizeWinners":0,"firstPrizeAmountBRL":0}}
   ]
 }
