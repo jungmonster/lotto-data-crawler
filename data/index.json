@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T02:11:46.381Z",
+  "updatedAt": "2026-12-14T01:00:19.482Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3851,
+      "drawCount": 3853,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-10",
-      "latestRound": 3851,
-      "updatedAt": "2026-12-12T01:00:15.959Z",
+      "latestDate": "2026-12-13",
+      "latestRound": 3853,
+      "updatedAt": "2026-12-14T01:00:17.530Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -21,11 +21,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
-      "drawCount": 3097,
+      "drawCount": 3098,
       "firstDate": "1996-03-11",
-      "latestDate": "2026-12-10",
-      "latestRound": 3097,
-      "updatedAt": "2026-12-12T01:00:13.682Z",
+      "latestDate": "2026-12-13",
+      "latestRound": 3098,
+      "updatedAt": "2026-12-14T01:00:15.096Z",
       "files": {"draws":"br-megasena/draws.json","latest":"br-megasena/latest.json","stats":"br-megasena/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7183,
+      "drawCount": 7185,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-10",
-      "latestRound": 7183,
-      "updatedAt": "2026-12-12T01:00:17.880Z",
+      "latestDate": "2026-12-13",
+      "latestRound": 7185,
+      "updatedAt": "2026-12-14T01:00:19.482Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
@@ -95,11 +95,11 @@
       "operator": "Donghaeng Lottery (동행복권)",
       "source": "dhlottery.co.kr",
       "sourceUrl": "https://www.dhlottery.co.kr/lt645/result",
-      "drawCount": 1253,
+      "drawCount": 1254,
       "firstDate": "2002-12-07",
-      "latestDate": "2026-12-05",
-      "latestRound": 1253,
-      "updatedAt": "2026-12-05T13:30:06.378Z",
+      "latestDate": "2026-12-12",
+      "latestRound": 1254,
+      "updatedAt": "2026-12-14T01:00:06.667Z",
       "files": {"draws":"kr-lotto645/draws.json","latest":"kr-lotto645/latest.json","stats":"kr-lotto645/stats.json"}
     },
     {
