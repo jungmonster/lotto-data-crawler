@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T07:53:12.558Z",
+  "updatedAt": "2026-12-15T12:57:49.336Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -144,10 +144,10 @@
       "operator": "Multi-State Lottery Association",
       "source": "data.ny.gov (New York State Gaming Commission), dataset d6yy-54nr",
       "sourceUrl": "https://data.ny.gov/d/d6yy-54nr",
-      "drawCount": 2037,
+      "drawCount": 2038,
       "firstDate": "2010-02-03",
-      "latestDate": "2026-12-12",
-      "updatedAt": "2026-12-14T02:06:48.865Z",
+      "latestDate": "2026-12-14",
+      "updatedAt": "2026-12-15T12:57:49.336Z",
       "files": {"draws":"us-powerball/draws.json","latest":"us-powerball/latest.json","stats":"us-powerball/stats.json"}
     }
   ]
