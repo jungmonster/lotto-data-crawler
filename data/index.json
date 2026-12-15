@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:06:48.865Z",
+  "updatedAt": "2026-12-15T07:53:12.558Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -83,10 +83,10 @@
       "operator": "Française des Jeux (FDJ)",
       "source": "fdj.fr Loto draw history archives (unofficial copy)",
       "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/loto/historique",
-      "drawCount": 5818,
+      "drawCount": 5819,
       "firstDate": "1976-05-19",
-      "latestDate": "2026-12-12",
-      "updatedAt": "2026-12-13T02:11:46.381Z",
+      "latestDate": "2026-12-14",
+      "updatedAt": "2026-12-15T07:53:12.558Z",
       "files": {"draws":"fr-loto/draws.json","latest":"fr-loto/latest.json","stats":"fr-loto/stats.json"}
     },
     {
