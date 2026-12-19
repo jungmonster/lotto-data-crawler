@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T16:48:52.312Z",
+  "updatedAt": "2026-12-19T01:00:24.675Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3854,
+      "drawCount": 3857,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-14",
-      "latestRound": 3854,
-      "updatedAt": "2026-12-16T01:00:16.165Z",
+      "latestDate": "2026-12-17",
+      "latestRound": 3857,
+      "updatedAt": "2026-12-19T01:00:21.045Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -21,11 +21,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
-      "drawCount": 3098,
+      "drawCount": 3099,
       "firstDate": "1996-03-11",
-      "latestDate": "2026-12-13",
-      "latestRound": 3098,
-      "updatedAt": "2026-12-14T01:00:15.096Z",
+      "latestDate": "2026-12-15",
+      "latestRound": 3099,
+      "updatedAt": "2026-12-19T01:00:16.656Z",
       "files": {"draws":"br-megasena/draws.json","latest":"br-megasena/latest.json","stats":"br-megasena/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7186,
+      "drawCount": 7189,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-14",
-      "latestRound": 7186,
-      "updatedAt": "2026-12-16T01:00:16.396Z",
+      "latestDate": "2026-12-17",
+      "latestRound": 7189,
+      "updatedAt": "2026-12-19T01:00:24.675Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
@@ -47,10 +47,10 @@
       "operator": "Eurojackpot (WestLotto and partner lotteries)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
-      "drawCount": 1016,
+      "drawCount": 1017,
       "firstDate": "2012-03-23",
-      "latestDate": "2026-12-15",
-      "updatedAt": "2026-12-16T01:00:09.182Z",
+      "latestDate": "2026-12-18",
+      "updatedAt": "2026-12-19T01:00:09.433Z",
       "files": {"draws":"de-eurojackpot/draws.json","latest":"de-eurojackpot/latest.json","stats":"de-eurojackpot/stats.json"}
     },
     {
