@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T01:00:24.675Z",
+  "updatedAt": "2026-12-19T13:30:14.092Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3857,
+      "drawCount": 3858,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-17",
-      "latestRound": 3857,
-      "updatedAt": "2026-12-19T01:00:21.045Z",
+      "latestDate": "2026-12-18",
+      "latestRound": 3858,
+      "updatedAt": "2026-12-19T13:30:13.773Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7189,
+      "drawCount": 7190,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-17",
-      "latestRound": 7189,
-      "updatedAt": "2026-12-19T01:00:24.675Z",
+      "latestDate": "2026-12-18",
+      "latestRound": 7190,
+      "updatedAt": "2026-12-19T13:30:14.092Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
@@ -95,11 +95,11 @@
       "operator": "Donghaeng Lottery (동행복권)",
       "source": "dhlottery.co.kr",
       "sourceUrl": "https://www.dhlottery.co.kr/lt645/result",
-      "drawCount": 1254,
+      "drawCount": 1255,
       "firstDate": "2002-12-07",
-      "latestDate": "2026-12-12",
-      "latestRound": 1254,
-      "updatedAt": "2026-12-14T01:00:06.667Z",
+      "latestDate": "2026-12-19",
+      "latestRound": 1255,
+      "updatedAt": "2026-12-19T13:30:06.552Z",
       "files": {"draws":"kr-lotto645/draws.json","latest":"kr-lotto645/latest.json","stats":"kr-lotto645/stats.json"}
     },
     {
