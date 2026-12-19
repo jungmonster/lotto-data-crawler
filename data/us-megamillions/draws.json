@@ -3,7 +3,7 @@
   "name": "Mega Millions (US)",
   "source": "data.ny.gov (New York State Gaming Commission), dataset 5xaw-6ayf",
   "sourceUrl": "https://data.ny.gov/d/5xaw-6ayf",
-  "updatedAt": "2026-12-16T20:00:00.460Z",
+  "updatedAt": "2026-12-19T15:33:10.078Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"date":"2002-05-17","numbers":[15,18,25,33,47],"bonus":30},
@@ -2571,6 +2571,7 @@
     {"date":"2026-12-04","numbers":[10,17,23,33,49],"bonus":13},
     {"date":"2026-12-08","numbers":[29,32,42,45,57],"bonus":15},
     {"date":"2026-12-11","numbers":[10,19,33,40,41],"bonus":1},
-    {"date":"2026-12-15","numbers":[10,22,24,58,60],"bonus":6}
+    {"date":"2026-12-15","numbers":[10,22,24,58,60],"bonus":6},
+    {"date":"2026-12-18","numbers":[17,48,50,55,70],"bonus":13}
   ]
 }
