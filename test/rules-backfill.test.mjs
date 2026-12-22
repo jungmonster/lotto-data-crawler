@@ -16,9 +16,9 @@ const TODAY = '2026-11-27';
 const G = (id) => GAMES[id];
 const v = (id, draws, opts = {}) => validateDraws(G(id), draws, { today: TODAY, ...opts }).join('\n');
 
-test('games: every game is fetched by exactly one job / 모든 게임은 한 작업에서만 받는다', () => {
-  const all = [...GLOBAL_GAMES, ...LOCAL_GAMES].sort();
-  assert.deepEqual(all, Object.keys(GAMES).sort());
+test('games: only active games are scheduled, each exactly once / 갱신 중인 게임만 한 작업씩 배정', () => {
+  const active = Object.keys(GAMES).filter((id) => GAMES[id].status !== 'paused');
+  assert.deepEqual([...GLOBAL_GAMES, ...LOCAL_GAMES].sort(), active.sort());
   assert.ok(GLOBAL_GAMES.includes('fr-loto'));
   assert.deepEqual(parseArgs(['--games', 'local,fr-loto']).games, [...LOCAL_GAMES, 'fr-loto']);
 });

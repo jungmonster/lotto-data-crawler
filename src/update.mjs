@@ -111,6 +111,10 @@ export async function runUpdate({ games, dataDir = 'data', dryRun = false, probe
   for (const id of games) {
     const game = GAMES[id];
     if (!game) throw new Error(`Unknown game: ${id}`);
+    if (game.status === 'paused') {
+      log(`SKIP ${id}: paused / 갱신 중단`);
+      continue;
+    }
     const before = counter.requests;
     try {
       if (probe) {

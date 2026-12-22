@@ -177,8 +177,10 @@ export const GAMES = {
     alertAfterDays: 3,
     eras: [{ from: '1994-03-13', mainMax: 80, maxGapDays: 31 }],
   },
+  // Taiwan Lottery API has returned HTTP 403 since 2026-12. Keep the history for offline use.
   'tw-lotto649': {
     id: 'tw-lotto649',
+    status: 'paused',
     name: 'Lotto 6/49 大樂透 (Taiwan)',
     operator: 'Taiwan Lottery Co. (台灣彩券)',
     source: 'taiwanlottery.com yearly result archives and monthly results (unofficial copy)',
@@ -195,6 +197,7 @@ export const GAMES = {
   },
   'tw-superlotto638': {
     id: 'tw-superlotto638',
+    status: 'paused',
     name: 'Super Lotto 威力彩 (Taiwan)',
     operator: 'Taiwan Lottery Co. (台灣彩券)',
     source: 'taiwanlottery.com yearly result archives and monthly results (unofficial copy)',
@@ -222,8 +225,6 @@ export const LOCAL_GAMES = [
   'br-megasena',
   'br-lotofacil',
   'br-quina',
-  'tw-lotto649',
-  'tw-superlotto638',
 ];
 
 /** Era that applies on `date` (YYYY-MM-DD). / 해당 날짜에 적용되는 규칙 구간. */

@@ -1,7 +1,7 @@
 # Update US + EU + France draw data. Korea Lotto is NOT fetched here (dhlottery may block
-# foreign IPs such as GitHub runners); Korea, Germany, Brazil and Taiwan are updated from a
-# Korean machine via scripts/run-local.sh (Germany/Brazil/Taiwan until they are verified here).
-# 미국·유럽·프랑스 데이터 갱신. 한국은 해외 IP 차단 가능성 때문에, 독일·브라질·대만은 미국 러너
+# foreign IPs such as GitHub runners); Korea, Germany and Brazil are updated from a
+# Korean machine via scripts/run-local.sh (Germany/Brazil until they are verified here).
+# 미국·유럽·프랑스 데이터 갱신. 한국은 해외 IP 차단 가능성 때문에, 독일·브라질은 미국 러너
 # 동작이 확인될 때까지 한국 IP 머신에서 scripts/run-local.sh 로 갱신한다.
 #
 # Schedule (all times UTC; KST = UTC+9) / 일정 (UTC 기준):
@@ -14,7 +14,7 @@
 # Both runs are cheap (~6 requests) and only commit when data changed.
 # 두 번 모두 요청 6회 정도이며, 데이터가 바뀐 경우에만 커밋한다.
 #
-# Probe (manual): Actions -> update -> Run workflow -> "probe_games" = e.g. de-lotto6aus49,br-megasena,tw-lotto649
+# Probe (manual): Actions -> update -> Run workflow -> "probe_games" = e.g. de-lotto6aus49,br-megasena
 # (or "local" for every locally fetched game). Fetches a few recent draws, validates them and compares
 # them with the committed data. Writes and commits nothing; any branch.
 # 시험 실행(수동): probe_games 에 게임 id 를 쉼표로(또는 local). 최근 몇 회차만 받아 검증·비교하고 커밋하지 않는다.

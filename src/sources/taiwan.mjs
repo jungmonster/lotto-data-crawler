@@ -126,6 +126,7 @@ async function fetchMonths(tw, fromYm, untilYm, log) {
  * 처음이면 연도 ZIP 전부 + 마지막 보관 월부터 월별 JSON, 이후에는 마지막 날짜의 달부터 월별 JSON 만 받는다.
  */
 export async function fetchTaiwan(game, lastDate, { log = () => {}, today = new Date() } = {}) {
+  if (game.status === 'paused') return [];
   const tw = game.taiwan;
   const nowYm = today.toISOString().slice(0, 7);
   const out = [];
@@ -151,6 +152,7 @@ export async function fetchTaiwan(game, lastDate, { log = () => {}, today = new 
 
 /** Current and previous month (probe). / 이번 달과 지난달 (probe 용). */
 export async function fetchTaiwanRecent(game, { today = new Date() } = {}) {
+  if (game.status === 'paused') return [];
   const prev = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
   return fetchMonths(game.taiwan, prev, today.toISOString().slice(0, 7), () => {});
 }

@@ -92,6 +92,7 @@ export function writeIndex(dataDir) {
       operator: g.operator,
       source: g.source,
       sourceUrl: g.sourceUrl,
+      ...(g.status ? { status: g.status } : {}),
       drawCount: file.draws.length,
       firstDate: first.date,
       latestDate: last.date,
