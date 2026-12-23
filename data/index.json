@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T17:38:16.625Z",
+  "updatedAt": "2026-12-23T01:01:57.518Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3859,
+      "drawCount": 3860,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-19",
-      "latestRound": 3859,
-      "updatedAt": "2026-12-22T01:01:55.673Z",
+      "latestDate": "2026-12-21",
+      "latestRound": 3860,
+      "updatedAt": "2026-12-23T01:01:56.519Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7191,
+      "drawCount": 7192,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-19",
-      "latestRound": 7191,
-      "updatedAt": "2026-12-22T01:01:55.930Z",
+      "latestDate": "2026-12-21",
+      "latestRound": 7192,
+      "updatedAt": "2026-12-23T01:01:57.518Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
@@ -47,10 +47,10 @@
       "operator": "Eurojackpot (WestLotto and partner lotteries)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
-      "drawCount": 1017,
+      "drawCount": 1018,
       "firstDate": "2012-03-23",
-      "latestDate": "2026-12-18",
-      "updatedAt": "2026-12-19T01:00:09.433Z",
+      "latestDate": "2026-12-22",
+      "updatedAt": "2026-12-23T01:01:03.203Z",
       "files": {"draws":"de-eurojackpot/draws.json","latest":"de-eurojackpot/latest.json","stats":"de-eurojackpot/stats.json"}
     },
     {

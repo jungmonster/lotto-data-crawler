@@ -3,10 +3,10 @@
   "name": "Eurojackpot",
   "source": "lotto.de draw statistics (unofficial copy)",
   "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
-  "updatedAt": "2026-12-19T01:00:09.433Z",
+  "updatedAt": "2026-12-23T01:01:03.203Z",
   "draw": {
-    "date": "2026-12-18",
-    "numbers": [2,17,26,40,46],
-    "bonus": [4,6]
+    "date": "2026-12-22",
+    "numbers": [3,17,19,34,43],
+    "bonus": [9,12]
   }
 }
