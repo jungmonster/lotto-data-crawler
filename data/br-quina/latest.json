@@ -3,11 +3,11 @@
   "name": "Quina (Brazil)",
   "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
   "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-  "updatedAt": "2026-12-24T01:00:17.085Z",
+  "updatedAt": "2026-12-25T01:00:14.807Z",
   "draw": {
-    "round": 7193,
-    "date": "2026-12-22",
-    "numbers": [21,55,57,78,79],
-    "extra": {"firstPrizeWinners":1,"firstPrizeAmountBRL":2942568.41}
+    "round": 7194,
+    "date": "2026-12-23",
+    "numbers": [13,19,31,46,61],
+    "extra": {"firstPrizeWinners":0,"firstPrizeAmountBRL":0}
   }
 }
