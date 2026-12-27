@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:17:02.992Z",
+  "updatedAt": "2026-12-27T01:00:07.795Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -59,10 +59,10 @@
       "operator": "Deutscher Lotto- und Totoblock (DLTB)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/lotto-6aus49/lottozahlen",
-      "drawCount": 5832,
+      "drawCount": 5833,
       "firstDate": "1955-10-09",
-      "latestDate": "2026-12-23",
-      "updatedAt": "2026-12-24T01:00:08.453Z",
+      "latestDate": "2026-12-26",
+      "updatedAt": "2026-12-27T01:00:07.795Z",
       "files": {"draws":"de-lotto6aus49/draws.json","latest":"de-lotto6aus49/latest.json","stats":"de-lotto6aus49/stats.json"}
     },
     {
@@ -95,11 +95,11 @@
       "operator": "Donghaeng Lottery (동행복권)",
       "source": "dhlottery.co.kr",
       "sourceUrl": "https://www.dhlottery.co.kr/lt645/result",
-      "drawCount": 1255,
+      "drawCount": 1256,
       "firstDate": "2002-12-07",
-      "latestDate": "2026-12-19",
-      "latestRound": 1255,
-      "updatedAt": "2026-12-19T13:30:06.552Z",
+      "latestDate": "2026-12-26",
+      "latestRound": 1256,
+      "updatedAt": "2026-12-27T01:00:05.584Z",
       "files": {"draws":"kr-lotto645/draws.json","latest":"kr-lotto645/latest.json","stats":"kr-lotto645/stats.json"}
     },
     {
