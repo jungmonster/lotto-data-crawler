@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T18:14:05.041Z",
+  "updatedAt": "2026-12-29T22:20:06.569Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -71,10 +71,10 @@
       "operator": "EuroMillions (FDJ and partner lotteries)",
       "source": "fdj.fr draw history archives (unofficial copy)",
       "sourceUrl": "https://www.fdj.fr/jeux-de-tirage/euromillions-my-million/historique",
-      "drawCount": 2010,
+      "drawCount": 2011,
       "firstDate": "2004-02-13",
-      "latestDate": "2026-12-25",
-      "updatedAt": "2026-12-26T16:35:53.833Z",
+      "latestDate": "2026-12-29",
+      "updatedAt": "2026-12-29T22:20:06.569Z",
       "files": {"draws":"eu-euromillions/draws.json","latest":"eu-euromillions/latest.json","stats":"eu-euromillions/stats.json"}
     },
     {
