@@ -3,10 +3,10 @@
   "name": "Mega Millions (US)",
   "source": "data.ny.gov (New York State Gaming Commission), dataset 5xaw-6ayf",
   "sourceUrl": "https://data.ny.gov/d/5xaw-6ayf",
-  "updatedAt": "2026-12-26T16:35:50.330Z",
+  "updatedAt": "2026-12-30T17:53:18.345Z",
   "draw": {
-    "date": "2026-12-25",
-    "numbers": [3,18,30,42,65],
-    "bonus": 6
+    "date": "2026-12-29",
+    "numbers": [2,8,28,52,55],
+    "bonus": 5
   }
 }
