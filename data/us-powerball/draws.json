@@ -3,7 +3,7 @@
   "name": "Powerball (US)",
   "source": "data.ny.gov (New York State Gaming Commission), dataset d6yy-54nr",
   "sourceUrl": "https://data.ny.gov/d/d6yy-54nr",
-  "updatedAt": "2026-12-29T18:14:05.041Z",
+  "updatedAt": "2026-12-31T18:01:10.526Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "draws": [
     {"date":"2010-02-03","numbers":[17,22,36,37,52],"bonus":24,"extra":{"multiplier":2}},
@@ -2049,6 +2049,7 @@
     {"date":"2026-12-21","numbers":[3,6,10,28,52],"bonus":8,"extra":{"multiplier":10,"doublePlay":{"numbers":[12,26,32,48,55],"bonus":15}}},
     {"date":"2026-12-23","numbers":[31,41,46,55,64],"bonus":19,"extra":{"multiplier":2,"doublePlay":{"numbers":[18,20,31,39,56],"bonus":3}}},
     {"date":"2026-12-26","numbers":[27,40,52,65,66],"bonus":3,"extra":{"multiplier":2,"doublePlay":{"numbers":[7,18,28,56,66],"bonus":18}}},
-    {"date":"2026-12-28","numbers":[12,39,40,43,53],"bonus":18,"extra":{"multiplier":2,"doublePlay":{"numbers":[2,29,40,46,67],"bonus":7}}}
+    {"date":"2026-12-28","numbers":[12,39,40,43,53],"bonus":18,"extra":{"multiplier":2,"doublePlay":{"numbers":[2,29,40,46,67],"bonus":7}}},
+    {"date":"2026-12-30","numbers":[8,11,22,30,58],"bonus":10,"extra":{"multiplier":3,"doublePlay":{"numbers":[5,23,27,46,54],"bonus":19}}}
   ]
 }
