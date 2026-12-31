@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:20:56.534Z",
+  "updatedAt": "2026-12-31T01:01:59.189Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3865,
+      "drawCount": 3866,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-28",
-      "latestRound": 3865,
-      "updatedAt": "2026-12-29T01:01:12.775Z",
+      "latestDate": "2026-12-29",
+      "latestRound": 3866,
+      "updatedAt": "2026-12-31T01:01:45.983Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7197,
+      "drawCount": 7198,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-28",
-      "latestRound": 7197,
-      "updatedAt": "2026-12-29T01:01:14.735Z",
+      "latestDate": "2026-12-29",
+      "latestRound": 7198,
+      "updatedAt": "2026-12-31T01:01:59.189Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
@@ -59,10 +59,10 @@
       "operator": "Deutscher Lotto- und Totoblock (DLTB)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/lotto-6aus49/lottozahlen",
-      "drawCount": 5833,
+      "drawCount": 5834,
       "firstDate": "1955-10-09",
-      "latestDate": "2026-12-26",
-      "updatedAt": "2026-12-27T01:00:07.795Z",
+      "latestDate": "2026-12-30",
+      "updatedAt": "2026-12-31T01:01:06.934Z",
       "files": {"draws":"de-lotto6aus49/draws.json","latest":"de-lotto6aus49/latest.json","stats":"de-lotto6aus49/stats.json"}
     },
     {
