@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:01:10.526Z",
+  "updatedAt": "2027-01-01T01:00:16.368Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -8,11 +8,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Lotofacil.aspx",
-      "drawCount": 3866,
+      "drawCount": 3867,
       "firstDate": "2003-09-29",
-      "latestDate": "2026-12-29",
-      "latestRound": 3866,
-      "updatedAt": "2026-12-31T01:01:45.983Z",
+      "latestDate": "2026-12-30",
+      "latestRound": 3867,
+      "updatedAt": "2027-01-01T01:00:16.128Z",
       "files": {"draws":"br-lotofacil/draws.json","latest":"br-lotofacil/latest.json","stats":"br-lotofacil/stats.json"}
     },
     {
@@ -34,11 +34,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Quina.aspx",
-      "drawCount": 7198,
+      "drawCount": 7199,
       "firstDate": "1994-03-13",
-      "latestDate": "2026-12-29",
-      "latestRound": 7198,
-      "updatedAt": "2026-12-31T01:01:59.189Z",
+      "latestDate": "2026-12-30",
+      "latestRound": 7199,
+      "updatedAt": "2027-01-01T01:00:16.368Z",
       "files": {"draws":"br-quina/draws.json","latest":"br-quina/latest.json","stats":"br-quina/stats.json"}
     },
     {
