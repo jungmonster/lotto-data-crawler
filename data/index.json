@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T22:24:53.273Z",
+  "updatedAt": "2027-01-02T01:00:18.062Z",
   "disclaimer": "Unofficial copy. Verify with official operators. Statistics are for fun; draws are independent and unpredictable.",
   "games": [
     {
@@ -21,11 +21,11 @@
       "operator": "Caixa Econômica Federal",
       "source": "loterias.caixa.gov.br results API, fallback loterias-api mirror (unofficial copy)",
       "sourceUrl": "https://loterias.caixa.gov.br/Paginas/Mega-Sena.aspx",
-      "drawCount": 3099,
+      "drawCount": 3100,
       "firstDate": "1996-03-11",
-      "latestDate": "2026-12-15",
-      "latestRound": 3099,
-      "updatedAt": "2026-12-19T01:00:16.656Z",
+      "latestDate": "2027-01-01",
+      "latestRound": 3100,
+      "updatedAt": "2027-01-02T01:00:18.062Z",
       "files": {"draws":"br-megasena/draws.json","latest":"br-megasena/latest.json","stats":"br-megasena/stats.json"}
     },
     {
@@ -47,10 +47,10 @@
       "operator": "Eurojackpot (WestLotto and partner lotteries)",
       "source": "lotto.de draw statistics (unofficial copy)",
       "sourceUrl": "https://www.lotto.de/eurojackpot/zahlen",
-      "drawCount": 1020,
+      "drawCount": 1021,
       "firstDate": "2012-03-23",
-      "latestDate": "2026-12-29",
-      "updatedAt": "2026-12-30T01:00:08.321Z",
+      "latestDate": "2027-01-01",
+      "updatedAt": "2027-01-02T01:00:11.507Z",
       "files": {"draws":"de-eurojackpot/draws.json","latest":"de-eurojackpot/latest.json","stats":"de-eurojackpot/stats.json"}
     },
     {
